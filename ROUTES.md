@@ -473,7 +473,16 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   Pickup, Auto Sorting Machine chung icon ¥ với Finance, Parcel
   Sweeper chung icon người với Workforce, Report Center chung icon
   clipboard với Case Management); tên "Parcel Sweeper Management"
-  cũng bị cắt "…" ngay trong ảnh gốc huynh gửi.
+  cũng bị cắt "…" ngay trong ảnh gốc huynh gửi. Sửa sidebar lần 3
+  (30/11/2026, theo CSS thật trong file HTML console): dòng logo
+  `.icon-label` căn giữa (`justify-content:center` — trước đây
+  `.icon-label-open` ép `justify-content:flex-start` nên logo dồn
+  trái, đã bỏ); nút thu gọn cuối sidebar `.sidebar-collapse` căn phải
+  (`display:flex;justify-content:flex-end`, icon 16px cách mép phải
+  16px) và có viền mờ phía trên
+  (`box-shadow:inset 0px 1px 0px rgba(236,240,244,0.2)` — đúng rule
+  `.bottom-container` của console thật), màu icon về trắng `#fff`
+  (trước đây trắng 70%); đầu sidebar vẫn cao 141px.
 - Header nhái lại theo trang AWB Print thật (27/11/2026, đo live trên
   spx.shopee.vn/#/order/awb-print + file HTML header huynh gửi): topbar
   cao 56px nền trắng, viền dưới 1px `#e8e8e8`, padding trái 24px phải
