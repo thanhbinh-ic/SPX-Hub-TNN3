@@ -482,7 +482,15 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   16px) và có viền mờ phía trên
   (`box-shadow:inset 0px 1px 0px rgba(236,240,244,0.2)` — đúng rule
   `.bottom-container` của console thật), màu icon về trắng `#fff`
-  (trước đây trắng 70%); đầu sidebar vẫn cao 141px.
+  (trước đây trắng 70%); đầu sidebar vẫn cao 141px. Sửa icon
+  sidebar lần 4 (30/11/2026): 2 icon dùng symbol gốc (Outbound
+  `icon-crontabMgt`, Operation Support `icon-communicationMgt`) bỏ
+  `viewBox` thừa trên thẻ svg ngoài và đổi `<use href>` thành
+  `<use xlink:href>` cho đúng y markup gốc; chỉ bỏ 2 thuộc tính
+  `data-v-...` (dấu của Vue scoped CSS, không có tác dụng trong
+  trang tĩnh). Hiển thị không đổi (symbol tự có viewBox riêng),
+  đo local: Outbound 24×20 nội dung 16×18, Operation Support 24×20
+  nội dung 18×20.
 - Header nhái lại theo trang AWB Print thật (27/11/2026, đo live trên
   spx.shopee.vn/#/order/awb-print + file HTML header huynh gửi): topbar
   cao 56px nền trắng, viền dưới 1px `#e8e8e8`, padding trái 24px phải
