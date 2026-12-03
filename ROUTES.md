@@ -410,6 +410,77 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
 - Bản Map-14 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-14-soan-lai.txt.
 
+## Cập nhật Map-15.txt (30/11/2026, chỉ bản web)
+- File huynh gửi tên Map-8e110f51.txt, nội dung = Map-14 + 7 luật chỉ định
+  mới + 1 luật lạc tuyến mới + 1 luật đổi rider. 7 luật chỉ định mới, nhận
+  theo tên hoặc địa chỉ:
+  - Trần hải đăng (Số Nhà 14, Tổ 9 Tích Lương) → BÙI VĂN TUẤN [53634] —
+    riêng địa chỉ này; Tổ 9 Tích Lương nói chung vẫn về DƯƠNG TIẾN PHÚ
+  - Ngô Thị Hồng (Tổ 10, Phường Tích Lương) → HÀ NGỌC MAI [164091] —
+    nhận theo tên (địa chỉ trần trùng cả tuyến Tổ 10 Tích Lương của PHÚ)
+  - Thư (Ngách 32, Ngõ 226, Tân Lập) → NGUYỄN XUÂN THẮNG [44207]
+  - Trần Giang (Số Nhà 01, Ngõ 215 Phú Xá) → NGUYỄN HỮU HIỆN [36689]
+  - Phạm Thị Trang (Khu Tái Định Cư Mới, giữa siêu thị GO) → PHẠM TRUNG
+    KIÊN [79621]
+  - Hoàng Long (Ngõ 505, Đường 3/2, Số nhà 5A, tổ 12) → PHẠM THỊ HIÊN
+    [52224]
+  - Phạm Ngọc Cường (Số nhà 1B, Ngõ 226, Đường 3/2, Tổ Tân Lập 9) →
+    NGUYỄN XUÂN THẮNG [44207]
+- 1 luật đổi rider: Gia Dụng H&N (Ngõ 83, Tổ Phú Xá 9) đổi từ ĐỖ THỊ
+  NHUNG [123498] (Map-14) sang ĐẶNG TIẾN TRUNG [79629], cùng địa chỉ.
+- 1 luật lạc tuyến mới: Phạm Khánh Ly (Ngõ 72A đường Vó Ngự) → VŨ QUANG
+  TRUNG [145808] (15-TNN Thái Nguyên 8 Hub).
+- File bỏ Tổ 3 khỏi SƠN, Tổ 16 khỏi ĐẦM, Tổ 9 (Phú Xá) khỏi MAI và thêm
+  rider mới TRẤN PHẠM KIM NGÂN [170933] không ghi tuyến — muội đã hỏi
+  huynh (30/11/2026) nhưng chưa chốt thì huynh gửi file Map-16 (03/12)
+  làm rõ: Kim Ngân thay HOÀNG ANH, 3 tổ trên vẫn không thuộc rider nào.
+- Ranh giới đã kiểm chứng: tên "Thư" chỉ nhận theo token "thu" đứng riêng
+  + có ngữ cảnh Ngõ 226 hoặc Tân Lập, để không cướp Trang Thu, Lê Thị Thu
+  Hiền và chữ "thư" (đơn thư); luật "Thư, ngõ 226" phải đặt trước luật Ngõ
+  226 chung (về ĐỨC) vì địa chỉ có nhắc "Tân Lập"; "Tổ 10, Phường Tích
+  Lương" trần (không tên Ngô Thị Hồng) vẫn về PHÚ theo khối tổ.
+- Kiểm thử 35 ca (7 ca mới + 28 ca hồi quy) đều đúng. Chưa đẩy GitHub,
+  chưa kiểm chứng live (chờ chốt tuyến Kim Ngân) — gộp vào đẩy Map-16.
+
+## Cập nhật Map-16.txt (03/12/2026, chỉ bản web)
+- File huynh gửi tên Map-ba20f774.txt, nội dung = Map-15 + thay người +
+  4 luật chỉ định mới − luật Ngô Thị Hồng. NGUYỄN HOÀNG ANH [161388] nghỉ
+  việc, TRẤN PHẠM KIM NGÂN [170933] vào thay, nhận toàn bộ tuyến của anh:
+  502 đến Ốc Hương lẻ đường 3/2, các số nhà 8xx, Thống Nhất, Tổ 1
+  (Tích Lương) — gồm 3 luật chỉ định cũ Vân Anh (43 Thống Nhất), Kim
+  Thành (65 Thống Nhất, Tổ 1a), Việt Anh (Ngõ 472) chuyển sang Kim Ngân,
+  mốc Ốc Hương, khoảng 8xx đường 3/2 Tân Lập, Tổ 1 Tích Lương trong khối
+  tổ và chuỗi cover [KIÊN, HIÊN, TUẤN ANH]. TRẦN ĐĂNG YÊN [162125] nghỉ
+  việc, xóa khỏi hệ thống (đã không chia tuyến từ 31/10/2026).
+- 4 luật chỉ định mới, nhận theo tên hoặc địa chỉ:
+  - Diễm quỳnh (Dốc Nguy Hiểm Cũ, Phường Phú Xá) → ĐỖ THỊ NHUNG [123498]
+  - Tuấn Anh (shop — Nhà Bên Cạnh Tiệm Bánh Sầu Riêng Tiênn Tiênn, Đường
+    Việt Bắc, Tổ Phú Xá 9) → NGUYỄN HỮU HIỆN [36689] — shop tên "Tuấn
+    Anh", KHÔNG phải rider LÊ TUẤN ANH: nhận theo tên nhưng loại
+    "Lê Tuấn Anh", hoặc theo địa chỉ
+  - Bảo Ngọc (Ắc Quy Tia Sáng, Đường Việt Bắc, Tổ 13) → PHẠM TRUNG KIÊN
+    [79621] — khác "nguyễn thị bảo ngọc" (Số 555, tổ 12 → HIÊN, luật
+    Map-12 đặt trước nên tên đầy đủ vẫn về HIÊN)
+  - Nguyễn Thu Hương (Sn 15, Ngõ 360, Tổ 8) → NGUYỄN MẠNH ĐỨC [69333] —
+    riêng địa chỉ này; Tổ 8 số nhà ≤ 666 nói chung vẫn về LÊ THANH HÀ
+- Luật Ngô Thị Hồng (Tổ 10 → MAI, Map-15) đã gỡ vì file mới không còn —
+  "Tổ 10, Phường Tích Lương" trần nay lại về PHÚ theo khối tổ. Nếu huynh
+  chỉ quên gõ thì báo muội thêm lại.
+- Tổ 3, Tổ 16 (Tích Lương) và Tổ 9 (Phú Xá) vẫn không thuộc rider nào
+  (từ Map-15, giữ nguyên ở Map-16): đã gỡ khỏi khối tổ trong code; đơn ở
+  3 tổ này (không khớp luật chỉ định) đi theo dự phòng theo khu vực
+  (Tích Lương → TUẤN ANH, Phú Xá → TRUNG) với hàng Buyer/NS, hàng Seller
+  thì báo chưa xác định được. Tổ 9 thêm vào danh sách loại trừ của luật
+  1-holder (cùng Tổ 2, Tổ 8) để "Tổ Phú Xá 9" không bị gán nhầm sang PHÚ
+  (Tổ 9 Tích Lương); riêng "Tổ Phú Xá 9, Phường Tích Lương" nhắc cả khu
+  Phú Xá và phường Tích Lương nên dự phòng nêu cả 2 phương án.
+- Kiểm thử 44 ca (16 ca mới Map-16 + 22 ca Map-15/hồi quy + 1 ca 2 phương
+  án + 2 ca Seller + 2 ca bảng rider + 1 ca cover Kim Ngân nghỉ) đều đúng.
+- Bản Map-16 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-16-soan-lai.txt. (Bản Map-15 soạn lại chưa
+  viết riêng vì Map-16 thay thế ngay sau đó; nội dung Map-15 nằm trong
+  §5 số 57–63 của bản Map-16 soạn lại.)
+
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
   bỏ để theo đúng console SPX (căn trái).
