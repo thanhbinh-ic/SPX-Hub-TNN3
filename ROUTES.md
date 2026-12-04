@@ -476,10 +476,38 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   Phú Xá và phường Tích Lương nên dự phòng nêu cả 2 phương án.
 - Kiểm thử 44 ca (16 ca mới Map-16 + 22 ca Map-15/hồi quy + 1 ca 2 phương
   án + 2 ca Seller + 2 ca bảng rider + 1 ca cover Kim Ngân nghỉ) đều đúng.
+  Kiểm chứng live 03/12/2026 16:44 (cloud browser): 7/7 ca đúng — 43 Thống
+  Nhất → KIM NGÂN [170933] 96%; Việt Anh Ngõ 472 → KIM NGÂN 96%; Tổ 3
+  Tích Lương → TUẤN ANH [139148] 75% (dự phòng); Diễm quỳnh → NHUNG 96%;
+  Nguyễn Thu Hương → ĐỨC 96%; shop Tuấn Anh → HIỆN 96%; bảng tuyến có
+  KIM NGÂN đúng 1 dòng, HOÀNG ANH 0 dòng.
 - Bản Map-16 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-16-soan-lai.txt. (Bản Map-15 soạn lại chưa
   viết riêng vì Map-16 thay thế ngay sau đó; nội dung Map-15 nằm trong
   §5 số 57–63 của bản Map-16 soạn lại.)
+
+## Cập nhật Map-17.txt (04/12/2026, chỉ bản web)
+- File huynh gửi tên Map-2593932d.txt, nội dung = Map-16 + 6 luật chỉ định
+  mới. Bảng tuyến, mốc, lạc tuyến, dự phòng không đổi. 6 luật mới, nhận
+  theo tên hoặc địa chỉ:
+  - Phạm Văn Lập (726 Đường 3 Tháng 2) → DƯƠNG TIẾN PHÚ [157243] — riêng
+    địa chỉ này; 726 nằm trong khoảng 666–1016 của Tổ 2, vốn về PHÚ
+  - Gia Nhu (2 Ngách 25, Ngõ 226, Đường 3/2) → NGUYỄN XUÂN THẮNG
+    [44207] — riêng địa chỉ này; Ngõ 226 Tân Lập nói chung vẫn về ĐỨC
+  - Việt Hùng (635a Đường 3/2) → PHẠM THỊ HIÊN [52224]
+  - Phạm Thị Cảnh (Cty Thnh Thanh Long, Cụm Công Nghiệp Số 2) → PHẠM THỊ
+    HIÊN [52224]
+  - Bùi thu thuỷ (575 đường quốc lộ 3) → PHẠM THỊ HIÊN [52224]
+  - Shop Đồ Si (Số 466A, Tổ 9) → NGUYỄN THỊ THU [55666] — riêng địa chỉ
+    này; Tổ 9 Tích Lương nói chung vẫn về PHÚ
+- Lưu ý kỹ thuật: "726" và "635a" không có tiền tố "Số" nên parser không
+  bắt được số nhà — 2 luật này nhận bằng chuỗi kèm đường 3/2 như luật
+  Đỉnh Yến (có ranh biên để không nhầm 1726/1635). Tên "Bùi thu thuỷ"
+  có từ "thu" nhưng không có ngữ cảnh Ngõ 226 / Tân Lập nên luật "Thư"
+  không cướp. Luật Shop Đồ Si nhận bằng số nhà 466 + Tổ 9.
+- Kiểm thử 28 ca (15 ca mới + 13 ca hồi quy) đều đúng.
+- Bản Map-17 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-17-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
