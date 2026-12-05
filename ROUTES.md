@@ -506,8 +506,31 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   có từ "thu" nhưng không có ngữ cảnh Ngõ 226 / Tân Lập nên luật "Thư"
   không cướp. Luật Shop Đồ Si nhận bằng số nhà 466 + Tổ 9.
 - Kiểm thử 28 ca (15 ca mới + 13 ca hồi quy) đều đúng.
+  Kiểm chứng live 04/12/2026 10:03 (cloud browser): 8/8 ca đúng — 6 tag
+  mới đều 96% (Phạm Văn Lập → PHÚ, Gia Nhu → THẮNG, Việt Hùng →
+  HIÊN, Phạm Thị Cảnh → HIÊN, Bùi thu thuỷ → HIÊN, Shop Đồ Si → THU);
+  hồi quy Cổng A1 → TUẤN 98%, Tổ 9 Tích Lương → PHÚ 90%.
 - Bản Map-17 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-17-soan-lai.txt.
+
+## Cập nhật Map-18.txt (05/12/2026, chỉ bản web)
+- File huynh gửi tên Map-d831a9b6.txt, nội dung = Map-17 + 3 luật chỉ định
+  mới, cả 3 đều về ĐỖ THỊ NHUNG [123498]. Bảng tuyến, mốc, lạc tuyến,
+  dự phòng không đổi. 3 luật mới, nhận theo tên hoặc địa chỉ:
+  - Phạm Thị Thom (Số Nhà 42, Tổ 2) → NHUNG — riêng địa chỉ này; Tổ 2
+    Phú Xá nói chung vẫn về NHUNG, trừ ngõ 167 / nhà 57 lẻ về HIỆN
+  - Vũ Thị Thủy (Tổ 2, Phường Phú Xá) → NHUNG — nhận theo tên; địa chỉ
+    trần đã về NHUNG theo luật Voi lu (Tổ 2 Phú Xá)
+  - nguyễn Hiền (Cạnh nhà Số 2, Ngõ 54, Đường Phú Xá) → NHUNG — riêng
+    Ngõ 54 trên Đường Phú Xá; Ngõ 54 (CMT8, Tích Lương) nói chung vẫn
+    về MAI
+- Lưu ý kỹ thuật: luật "nguyễn Hiền" phải có điều kiện `to===null` — nếu
+  không, địa chỉ "số nhà 01 ngách 4 ngõ 54 tổ 19, Phú Xá" (tag thử cũ,
+  Tổ 19 → MAI) cũng khớp Ngõ 54 + Phú Xá và sẽ về NHUNG nhầm. Đã kiểm
+  chứng: tag Tổ 19 Ngõ 54 vẫn về MAI, Ngõ 54 trần vẫn về MAI.
+- Kiểm thử 17 ca (7 ca mới + 10 ca hồi quy) đều đúng.
+- Bản Map-18 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-18-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
