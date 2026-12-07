@@ -529,8 +529,44 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   Tổ 19 → MAI) cũng khớp Ngõ 54 + Phú Xá và sẽ về NHUNG nhầm. Đã kiểm
   chứng: tag Tổ 19 Ngõ 54 vẫn về MAI, Ngõ 54 trần vẫn về MAI.
 - Kiểm thử 17 ca (7 ca mới + 10 ca hồi quy) đều đúng.
+  Kiểm chứng live 05/12/2026 10:02 (cloud browser): 6/6 ca đúng — 3 tag
+  mới đều về NHUNG 96% (Phạm Thị Thom, Vũ Thị Thủy, nguyễn Hiền);
+  hồi quy Tổ 19 Ngõ 54 vẫn về MAI 92%, Cổng A1 → TUẤN 98%,
+  Shop Đồ Si → THU 96%.
 - Bản Map-18 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-18-soan-lai.txt.
+
+## Cập nhật Map-19.txt (07/12/2026, chỉ bản web)
+- File huynh gửi tên Map-c54f710d.txt, nội dung = Map-18 + 3 luật chỉ định
+  mới + 1 luật lạc tuyến mới. Bảng tuyến, mốc, dự phòng không đổi.
+  3 luật chỉ định mới (§5, số 77–79), nhận theo tên hoặc địa chỉ:
+  - Phạm Thị Ninh (Số Nhà 116, Đường TNXP, Tổ 13) → ĐỨC [69333] — riêng
+    địa chỉ này; thắng luật đường TNXP cả tuyến (về THẮNG), vì shopMatch
+    chạy trước khối TNXP trong findRider
+  - Phạm minh thắng (Tổ 6, Phú Xá) → THU [55666] — nhận theo tên (tên
+    riêng biệt, như luật Vũ Thị Thủy); Tổ 6 nói chung (Tích Lương) vẫn
+    về TUẤN
+  - Nguyễn Thành Hưng (Nhà Số 5, Ngõ 524 Ngách 56, Tổ 8) → TUẤN [53634]
+    — riêng địa chỉ này; Tổ 8 số nhà ≤ 666 nói chung vẫn về HÀ
+  - Lạc tuyến mới: Hoa Hoa (Sn 76, Tổ 26) → HOÀNG THỊ HỒNG HẠNH [38250]
+    (15-TNN Thái Nguyên 8 Hub) — vô điều kiện, mọi PUP Type, kể cả trả
+    hàng
+- Lưu ý kỹ thuật: luật Hoa Hoa phải đặt TRƯỚC khối tổ trong findRider
+  (sau khối TNXP), không đặt chung với các luật lạc tuyến ở dưới — vì Tổ
+  26 thuộc tuyến của HIỆN (chỉ có 1 rider) nên khối tổ sẽ cướp về HIỆN
+  qua luật 1-holder trước khi tới luật lạc tuyến. Các luật lạc tuyến cũ
+  (Trần Lương, Gia linh, Phạm Khánh Ly) không gặp vấn đề này vì địa chỉ
+  của chúng không có số tổ thuộc tuyến HUB này.
+- Ngõ 524 thuộc Tổ 8, Tích Lương (biết từ địa chỉ Nguyễn Thành Hưng) —
+  trả lời câu hỏi treo từ 05/11/2026 về đơn NS của Minh ("ngách 524 nhà
+  số 2"): theo luật chung, Ngõ 524 Tổ 8 số nhà ≤ 666 vẫn về HÀ, trừ
+  riêng địa chỉ Nguyễn Thành Hưng thì về TUẤN theo luật chỉ định.
+  Chưa thêm luật chung "Ngõ 524 → TUẤN" — chờ huynh quyết.
+- Kiểm thử 20 ca (9 ca mới + 11 ca hồi quy) đều đúng.
+  Kiểm chứng live (cloud browser): CHƯA — chờ huynh/muội mở tab mới trên
+  spxhubtnn3.vercel.app bấm 4 tag mới.
+- Bản Map-19 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-19-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
