@@ -125,11 +125,14 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
 - Địa chỉ thuộc phường/xã hành chính ngoài 3 phường Tân Lập, Phú Xá, Tích Lương
   thì không đẩy cho rider HUB này, kể cả hàng Buyer (luật lạc tuyến chạy trước
   luật dự phòng).
-- Phường Quyết Thắng → đẩy cho LÊ THANH TUẤN [161239] (15-TNN Thái Nguyên 7
-  Hub) — ghi rõ mã rider và mã hub từ Map-5.txt. Ví dụ trong
-  file Map-2.txt: HULY KISD, tổ 8 quyết thắng, Phường Quyết Thắng → Lê Thanh Tuấn.
-  Chú ý: Lê Thanh Tuấn (HUB khác) khác với LÊ THANH HÀ và LÊ TUẤN ANH của HUB này,
-  và không có trong bảng tuyến hay chuỗi cover của HUB này.
+- Phường Quyết Thắng → đẩy cho HOÀNG QUỐC HUY [112834] (15-TNN Thái Nguyên 7
+  Hub) — đổi từ LÊ THANH TUẤN [161239] ở Map-20 (09/12/2026): file ghi
+  "MỌI ĐƠN Ở QUYẾT THẮNG ĐẨY CHO NGƯỜI NÀY". Ví dụ trong
+  file Map-2.txt: HULY KISD, tổ 8 quyết thắng, Phường Quyết Thắng → trước đây
+  về Lê Thanh Tuấn, từ Map-20 về Hoàng Quốc Huy theo ghi chú "mọi đơn".
+  Chú ý: Hoàng Quốc Huy (HUB 7) là người mới, khác với LÊ THANH TUẤN (HUB 7
+  cũ), LÊ THANH HÀ và LÊ TUẤN ANH của HUB này, và không có trong bảng tuyến
+  hay chuỗi cover của HUB này.
 - Trần Lương Computer Shop, 335 phố Hương (Phường Tích Lương) → đẩy cho
   NGUYỄN TRUNG ĐỨC [9319] (15-TNN Thái Nguyên 8 Hub) — đổi luật từ 07/11/2026 theo
   file Map-3.txt; trước đó địa chỉ này về LÊ TUẤN ANH theo dự phòng Tích Lương.
@@ -563,10 +566,42 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   riêng địa chỉ Nguyễn Thành Hưng thì về TUẤN theo luật chỉ định.
   Chưa thêm luật chung "Ngõ 524 → TUẤN" — chờ huynh quyết.
 - Kiểm thử 20 ca (9 ca mới + 11 ca hồi quy) đều đúng.
-  Kiểm chứng live (cloud browser): CHƯA — chờ huynh/muội mở tab mới trên
-  spxhubtnn3.vercel.app bấm 4 tag mới.
+  Kiểm chứng live 07/12/2026 17:05–17:06 (cloud browser): 6/6 ca đúng — 4
+  tag mới (Phạm Thị Ninh → ĐỨC 96%, Phạm minh thắng → THU 96%, Nguyễn
+  Thành Hưng → TUẤN 96%, Hoa Hoa → lạc tuyến Hub 8) + 2 hồi quy (200 TNXP
+  → THẮNG 92%, Ngõ 500 Tổ 8 → HÀ 90%).
 - Bản Map-19 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-19-soan-lai.txt.
+
+## Cập nhật Map-20.txt (09/12/2026, chỉ bản web)
+- File huynh gửi tên Map-22e3cbcd.txt, nội dung = Map-19 + 3 luật chỉ định
+  mới + 1 luật lạc tuyến mới. Bảng tuyến, mốc, dự phòng không đổi.
+  3 luật chỉ định mới (§5, số 80–82), nhận theo tên hoặc địa chỉ:
+  - Phương Thảo (Ngõ 401 Đường 3 Tháng 2, Tổ 4) → THẮNG [44207] — riêng
+    địa chỉ này; Tổ 4 nói chung vẫn về SƠN. Tên phải loại "Phạm Thị
+    Phương Thảo" (Sn 1029A → TRUNG, luật Map-10 đặt trước) nên luật này
+    chỉ nhận "phương thảo" trần hoặc địa chỉ Ngõ 401 + đường 3/2 + Tổ 4
+  - Trà My (Số 6, Ngõ 408 Đường 3/2) → HÀ [16338] — riêng địa chỉ này;
+    không có luật này thì không khớp khối tổ (không ghi tổ) hay khối
+    đường 3/2 (số 6 chẵn, ngoài khoảng 301–505) nên rơi về dự phòng
+    Tích Lương → TUẤN ANH
+  - Lê Hằng (1100 Ba Tháng Hai) → ĐẦM [100332] — riêng địa chỉ này; số
+    nhà không có tiền tố "Số/Sn" nên parser cho house=null, phải nhận
+    bằng chuỗi 1100 + đường 3/2 (như luật Phạm Văn Lập / Việt Hùng)
+  - Lạc tuyến mới: Nguyễn Văn Huy (Số Nhà 113, Đường Tân Thịnh, Tổ 8,
+    Phường Quyết Thắng) → HOÀNG QUỐC HUY [112834] (15-TNN Thái Nguyên 7
+    Hub) — và file ghi "MỌI ĐƠN Ở QUYẾT THẮNG ĐẨY CHO NGƯỜI NÀY" nên
+    luật chung Quyết Thắng đổi từ LÊ THANH TUẤN [161239] sang HOÀNG QUỐC
+    HUY. HULY KISD (Tổ 8 Quyết Thắng) trước đây về TUẤN qua luật chung,
+    nay cũng về HUY theo ghi chú "mọi đơn" — nếu huynh muốn HULY KISD
+    giữ về TUẤN thì cần luật riêng cho nó (chưa có trong file).
+  - Lưu ý kỹ thuật: luật riêng Nguyễn Văn Huy phải đặt TRƯỚC khối
+    adminOther trong findRider, vì địa chỉ ghi "Phường Quyết Thắng" sẽ
+    kích adminOther="quyet thang" và bị luật chung bắt trước.
+- Kiểm thử 24 ca (10 ca mới + 14 ca hồi quy) đều đúng.
+  Kiểm chứng live 09/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-20 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-20-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
