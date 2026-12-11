@@ -599,9 +599,42 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
     adminOther trong findRider, vì địa chỉ ghi "Phường Quyết Thắng" sẽ
     kích adminOther="quyet thang" và bị luật chung bắt trước.
 - Kiểm thử 24 ca (10 ca mới + 14 ca hồi quy) đều đúng.
-  Kiểm chứng live 09/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 09/12/2026 17:28–17:29 (cloud browser): 6/6 ca đúng — 4
+  tag mới (Phương Thảo → THẮNG 96%, Trà My → HÀ 96%, Lê Hằng → ĐẦM 96%,
+  Nguyễn Văn Huy → lạc tuyến HOÀNG QUỐC HUY Hub 7) + 2 hồi quy (Quyết
+  Thắng trần → lạc tuyến HOÀNG QUỐC HUY Hub 7, Phạm Thị Phương Thảo 1029A
+  → TRUNG 96%).
 - Bản Map-20 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-20-soan-lai.txt.
+
+## Cập nhật Map-21.txt (11/12/2026, chỉ bản web)
+- File huynh gửi tên Map-32e3eb9a.txt, nội dung = Map-20 + 2 luật chỉ định
+  mới + 1 luật lạc tuyến mới. Bảng tuyến, mốc, dự phòng không đổi.
+  2 luật chỉ định mới (§5, số 83–84), nhận theo tên hoặc địa chỉ:
+  - Ngọc Ánh (nhà số 4, ngõ 46, ga lưu xá) → TRUNG [79629] — riêng địa
+    chỉ này; khu Ga Lưu Xá nói chung vẫn về NHUNG
+  - Dang cofe (Sn 466a, Tổ 9) → HÀ [16338] — chỉ nhận theo tên ("dang
+    cof" bắt cả "cofe" / "coffee" nếu OCR đọc lệch); TRÙNG ĐỊA CHỈ với
+    Shop Đồ Si (466A, Tổ 9 → THU, luật Map-17) nên luật Đồ Si đã thêm
+    điều kiện loại "dang cofe", và địa chỉ trần "466A, Tổ 9" không tên
+    shop vẫn về THU theo luật cũ — trường hợp này mơ hồ thật, không
+    tự đoán được
+  - Lạc tuyến mới: Phương Linh (Nhà Mái Nhật Gần Xưởng Gỗ Thuý Thống,
+    Đường 3 Tháng 2, Tổ 30) → TRẦN NGỌC LINH [89708] (15-TNN Thái
+    Nguyên 8 Hub) — vô điều kiện, mọi PUP Type, kể cả trả hàng
+  - Lưu ý kỹ thuật (2 lỗi parser bắt được khi kiểm thử, đã sửa):
+    (1) Luật GO (siêu thị GO → KIÊN) bắt nhầm chữ "gỗ" vì "Xưởng Gỗ"
+    chuẩn hoá thành "xuong go" — đã thêm điều kiện loại "xuong go".
+    Hạn chế còn lại: các cụm "gỗ" đứng riêng khác (đồ gỗ, cửa gỗ…)
+    vẫn có thể bị bắt nhầm vì sau chuẩn hoá "gỗ" và "GO" giống nhau.
+    (2) Tên "Phương Linh" chuẩn hoá thành "phuong linh" nên parser
+    đọc nhầm thành "Phường Linh" (adminOther="linh") — luật riêng
+    Phương Linh phải đặt TRƯỚC khối adminOther (cùng chỗ với Nguyễn
+    Văn Huy ở Map-20), nếu không sẽ trả lạc tuyến không rõ người nhận.
+- Kiểm thử 26 ca (6 ca mới + 20 ca hồi quy) đều đúng.
+  Kiểm chứng live 11/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-21 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-21-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
