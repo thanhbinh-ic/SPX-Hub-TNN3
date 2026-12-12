@@ -632,9 +632,44 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
     Phương Linh phải đặt TRƯỚC khối adminOther (cùng chỗ với Nguyễn
     Văn Huy ở Map-20), nếu không sẽ trả lạc tuyến không rõ người nhận.
 - Kiểm thử 26 ca (6 ca mới + 20 ca hồi quy) đều đúng.
-  Kiểm chứng live 11/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 11/12/2026 07:08–07:09 (cloud browser): 6/6 ca đúng — 3
+  tag mới (Ngọc Ánh → TRUNG 96%, Dang cofe → HÀ 96%, Phương Linh →
+  lạc tuyến TRẦN NGỌC LINH Hub 8) + 3 hồi quy (Shop Đồ Si 466A → THU
+  96%, 466A Tổ 9 trần → THU 96%, Nguyễn Văn Huy → lạc tuyến HOÀNG QUỐC
+  HUY Hub 7).
 - Bản Map-21 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-21-soan-lai.txt.
+
+## Cập nhật Map-22.txt (12/12/2026, chỉ bản web)
+- File huynh gửi tên Map-3c960b30.txt, nội dung = Map-21 + 9 luật chỉ
+  định mới + 1 luật lạc tuyến mới. Bảng tuyến, mốc, dự phòng không đổi.
+  9 luật chỉ định mới (§5, số 85–93), nhận theo tên hoặc địa chỉ:
+  - không gian ảo → THU [55666] (file không ghi địa chỉ, chỉ nhận theo tên)
+  - Vũ Sơn (Số Nhà 01, Ngõ 213) → TRUNG [79629]
+  - Lê Thị Thanh Hiền (Điện Máy Xanh, Phú Xá, Tổ 26) → TRUNG [79629] —
+    chỉ nhận theo tên; luật Điện Máy Xanh → HIỆN (cùng shopMatch, đặt
+    trước) đã thêm điều kiện loại tên này, Điện Máy Xanh nói chung vẫn
+    về HIỆN
+  - duong duc huy (số 30a, đường Phú Xá) → THU [55666]
+  - lê đức mạnh (số nhà 05, ngõ 67, ngách 10, tổ 3) → THU [55666] —
+    riêng địa chỉ này, Ngõ 67 Phú Xá nói chung vẫn về TRUNG
+  - Nhung Nguyễn (Sn 50, Đường Ga, Lưu Xá) → THU [55666] — riêng địa
+    chỉ này, khu Ga Lưu Xá nói chung vẫn về NHUNG
+  - Thuỳ Linh (Tạp Hoá Tuấn Ước, Lữ Đoàn 210, Đường Tích Lương, Tổ 1)
+    → TUẤN [53634] — riêng địa chỉ này, Tổ 1 Tích Lương nói chung vẫn
+    về KIM NGÂN; không dùng mốc "mầm non hoa mai" để nhận vì Gia Dụng
+    H&N cũng ở sau Trường Mầm Non Hoa Mai (Phú Xá, Ngõ 83 → TRUNG)
+  - Thuy Linh (Số Nhà 21, Tổ 4, Ngõ 48) → SƠN [38286] — khác Thuỳ Linh
+    Tổ 1 ở trên, phân biệt bằng tổ/ngõ
+  - Phan Dinh Dat (Nhà 7, Ngõ 48) → SƠN [38286]
+  - Lạc tuyến mới: Phương Anh (Số Nhà 36A, Ngõ 299 Ngách 22, Tổ 1) →
+    VĂN THÀNH TRUNG [161240] (15-TNN Thái Nguyên 8 Hub) — người nhận
+    mới; luật đặt TRƯỚC khối adminOther như Phương Linh vì tên "Phương
+    Anh" bị parser đọc nhầm thành "Phường Anh" (adminOther="anh")
+- Kiểm thử 36 ca (18 ca mới + 18 ca hồi quy) đều đúng.
+  Kiểm chứng live 12/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-22 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-22-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
