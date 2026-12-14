@@ -667,9 +667,36 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
     mới; luật đặt TRƯỚC khối adminOther như Phương Linh vì tên "Phương
     Anh" bị parser đọc nhầm thành "Phường Anh" (adminOther="anh")
 - Kiểm thử 36 ca (18 ca mới + 18 ca hồi quy) đều đúng.
-  Kiểm chứng live 12/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 12/12/2026 14:52–14:53 (cloud browser): 12/12 ca
+  đúng — 10 tag mới (không gian ảo → THU 96%, Vũ Sơn → TRUNG 96%, Lê
+  Thị Thanh Hiền → TRUNG 96%, duong duc huy → THU 96%, lê đức mạnh →
+  THU 96%, Nhung Nguyễn → THU 96%, Thuỳ Linh Lữ Đoàn 210 → TUẤN 96%,
+  Thuy Linh Ngõ 48 → SƠN 96%, Phan Dinh Dat → SƠN 96%, Phương Anh →
+  lạc tuyến VĂN THÀNH TRUNG Hub 8) + 2 hồi quy (Điện Máy Xanh Tổ 26
+  trần → HIỆN 96%, Ngõ 67 Phú Xá trần → TRUNG 90%). Commit faf897a8
+  (luật) + a9436788 (sửa tag thử nhanh Ngõ 67).
 - Bản Map-22 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-22-soan-lai.txt.
+
+## Cập nhật Map-23.txt (14/12/2026, chỉ bản web)
+- File huynh gửi tên Map-e8386fe4.txt, nội dung = Map-22 + 2 luật chỉ
+  định mới + 1 shop mới vào nhóm LÊ TUẤN ANH + 1 đổi người nhận. Bảng
+  tuyến, mốc, dự phòng, lạc tuyến không đổi.
+  - Nhung Nguyễn (Sn 50, Đường Ga, Lưu Xá) ĐỔI người nhận: THU [55666]
+    → NHUNG [123498] (Map-22 ghi THU, Map-23 ghi NHUNG)
+  - HoàiShop (Ngách 93, Ngõ 159) → TRUNG [79629] (§5, số 94)
+  - ha bui (Số 603, Đường 3/2) → HIÊN [52224] (§5, số 95)
+  - Trung Lê (THCS Tích Lương, Số Nhà 882B, Đường 3/2, Tổ 9) → TUẤN
+    ANH [139148], shop thứ 6 của nhóm "Hàng shop của LÊ TUẤN ANH" (§5,
+    số 96). TRÙNG ĐỊA CHỈ 882B Tổ 9 với Lê Thị Thu Hiền (→ PHÚ) nên
+    luật Thu Hiền đã thêm điều kiện loại "trung le" / "thcs"; địa chỉ
+    trần 882B Tổ 9 không tên shop vẫn về PHÚ. Nhận theo mốc THCS Tích
+    Lương hoặc tên + Số 882 (không nhận "trung le" trần vì "trung" +
+    "lẻ" có thể đứng cạnh nhau trong địa chỉ khác)
+- Kiểm thử 22 ca (9 ca mới/đổi + 13 ca hồi quy) đều đúng.
+  Kiểm chứng live 14/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-23 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-23-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
