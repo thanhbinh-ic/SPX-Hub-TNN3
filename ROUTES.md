@@ -694,9 +694,24 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
     Lương hoặc tên + Số 882 (không nhận "trung le" trần vì "trung" +
     "lẻ" có thể đứng cạnh nhau trong địa chỉ khác)
 - Kiểm thử 22 ca (9 ca mới/đổi + 13 ca hồi quy) đều đúng.
-  Kiểm chứng live 14/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 14/12/2026 10:51–10:52 (cloud browser): 6/6 ca đúng
+  — HoàiShop → TRUNG 96%, ha bui → HIÊN 96%, Trung Lê → TUẤN ANH 96%,
+  Nhung Nguyễn → NHUNG 96% (đã đổi từ THU), Lê Thị Thu Hiền 882B →
+  PHÚ 96%, 882B Tổ 9 trần → PHÚ 96%. Commit 8de9e006.
 - Bản Map-23 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-23-soan-lai.txt.
+
+## Cập nhật Map-24.txt (15/12/2026, chỉ bản web)
+- File huynh gửi tên Map-70b42095.txt, nội dung = Map-23 + 2 luật chỉ
+  định mới (§5, số 97–98). Bảng tuyến, mốc, dự phòng, lạc tuyến
+  không đổi:
+  - Thái Hoàng (Ngõ 519 Đường 3 Tháng 2, sn 1 sau UBND Tân Lập) →
+    HIÊN [52224]
+  - nguyễn tuấn đạt (Số Nhà 260, Đường 3/2, Tổ 9) → THẮNG [44207]
+- Kiểm thử 12 ca (4 ca mới + 8 ca hồi quy) đều đúng.
+  Kiểm chứng live 15/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-24 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-24-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
