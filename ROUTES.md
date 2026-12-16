@@ -709,9 +709,34 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
     HIÊN [52224]
   - nguyễn tuấn đạt (Số Nhà 260, Đường 3/2, Tổ 9) → THẮNG [44207]
 - Kiểm thử 12 ca (4 ca mới + 8 ca hồi quy) đều đúng.
-  Kiểm chứng live 15/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 15/12/2026 16:20 (cloud browser): 4/4 ca đúng —
+  Thái Hoàng → HIÊN 96%, nguyễn tuấn đạt → THẮNG 96%, Trung Lê →
+  TUẤN ANH 96%, Nhung Nguyễn → NHUNG 96%. Commit ab7836c7.
 - Bản Map-24 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-24-soan-lai.txt.
+
+## Cập nhật Map-25.txt (16/12/2026, chỉ bản web)
+- File huynh gửi tên Map-70b42095.txt, nội dung = Map-24 + 5 luật chỉ
+  định mới (§5, số 99–103). Bảng tuyến, mốc, dự phòng, lạc tuyến
+  không đổi:
+  - Trâm Anh (Tổ 13, Khu Dân Cư Số 5) → ĐỨC [69333]
+  - Bùi Hoàng (Thôn Dương Xá) → HÀ [16338]
+  - Nguyễn Tụ (Số Nhà 29, Tổ 12, Phường Tân Lập) → HIÊN [52224]
+  - Thái Độ (Số 511, Ba Tháng Hai) → HIÊN [52224]
+  - Hoài Dương (Số nhà 5, Tổ 7, Phường Tích Lương) → HÀ [16338] —
+    riêng địa chỉ này, Tổ 7 Phú Xá nói chung vẫn về TRUNG
+- Sửa logic khối tổ (huynh báo lỗi 16/12/2026): luật "tổ chỉ có 1
+  rider" (1-holder) trước đây gán bất kể phường ghi trong địa chỉ —
+  "Số Nhà 29, Tổ 12, Phường Tân Lập" bị gán ĐẦM (Tổ 12 Tích Lương).
+  Nay địa chỉ ghi rõ khu vực/phường cũ (Phú Xá / Tân Lập) khác khu
+  vực của rider duy nhất thì không gán theo 1-holder nữa, rơi xuống
+  dự phòng theo khu vực. "Phường Tích Lương" là phường hành chính
+  sau sáp nhập, đơn cả 3 khu vực đều ghi vậy nên không tính là mâu
+  thuẫn (Tổ 19/Tổ 26 ghi Phường Tích Lương vẫn về MAI/HIỆN như cũ).
+- Kiểm thử 29 ca (10 ca mới + 4 ca logic tổ + 15 ca hồi quy) đều đúng.
+  Kiểm chứng live 16/12/2026 (cloud browser): TODO ca đúng — TODO.
+- Bản Map-25 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-25-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
