@@ -756,6 +756,9 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   TRẤN PHẠM KIM NGÂN [170933] có thêm ký tự "x" ở đầu dòng, chưa rõ
   ý nghĩa nên giữ nguyên tuyến hai rider này, chờ huynh giải thích.
 - Kiểm thử node 16 ca (6 ca mới + 10 ca hồi quy/phân biệt) đều đúng.
+  Kiểm chứng live 20/12/2026 19:03–19:04: 4/4 ca đúng — Lê Thị Lan
+  Anh → TRUNG 96%, Bong → TRUNG 96%, Cư Cư → HÀ 96%, shop Lan anh
+  Lê Hữu Trác vẫn → TUẤN ANH 96%. Commit bad0b2d6.
 - Bản Map-26 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-26-soan-lai.txt.
 
