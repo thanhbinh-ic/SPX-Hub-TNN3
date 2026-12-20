@@ -716,7 +716,7 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   ~/workspace/your_files/Map-24-soan-lai.txt.
 
 ## Cập nhật Map-25.txt (16/12/2026, chỉ bản web)
-- File huynh gửi tên Map-70b42095.txt, nội dung = Map-24 + 5 luật chỉ
+- File huynh gửi tên Map-075dfeaf.txt, nội dung = Map-24 + 5 luật chỉ
   định mới (§5, số 99–103). Bảng tuyến, mốc, dự phòng, lạc tuyến
   không đổi:
   - Trâm Anh (Tổ 13, Khu Dân Cư Số 5) → ĐỨC [69333]
@@ -734,9 +734,30 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   sau sáp nhập, đơn cả 3 khu vực đều ghi vậy nên không tính là mâu
   thuẫn (Tổ 19/Tổ 26 ghi Phường Tích Lương vẫn về MAI/HIỆN như cũ).
 - Kiểm thử 29 ca (10 ca mới + 4 ca logic tổ + 15 ca hồi quy) đều đúng.
-  Kiểm chứng live 16/12/2026 (cloud browser): TODO ca đúng — TODO.
+  Kiểm chứng live 16/12/2026 10:45 (cloud browser): 7/7 ca đúng —
+  Trâm Anh → ĐỨC 96%, Bùi Hoàng → HÀ 96%, Nguyễn Tụ → HIÊN 96%,
+  Thái Độ → HIÊN 96%, Hoài Dương → HÀ 96%, Tổ 12 Tích Lương → ĐẦM
+  90%, Tổ 12 Tân Lập trần → dự phòng TUẤN ANH 75%. Commit 778293fc.
 - Bản Map-25 soạn lại theo format mới lưu tại
   ~/workspace/your_files/Map-25-soan-lai.txt.
+
+## Cập nhật Map-26.txt (20/12/2026, chỉ bản web)
+- File huynh gửi tên Map-27c0944e.txt, nội dung = Map-25 + 3 luật chỉ
+  định mới (§5, số 104–106). Bảng tuyến, mốc, dự phòng, lạc tuyến
+  không đổi:
+  - Lê Thị Lan Anh (1423A Đường 3 Tháng 2) → TRUNG [79629] — tên
+    chứa "Lan Anh" nên luật shop Lan anh của TUẤN ANH đã thêm loại
+    trừ "Lê Thị Lan Anh" để không cướp đơn này
+  - Bong (Sn 207, Tổ 22) → TRUNG [79629] — file gốc ghi kèm dấu "?",
+    vẫn cài theo file, chờ huynh xác nhận lại
+  - Cư Cư (Số Nhà 01, Ngõ 1045) → HÀ [16338] — file gốc ghi kèm
+    dấu "?", vẫn cài theo file, chờ huynh xác nhận lại
+- Trong file Map-26, hai dòng tuyến của HÀ NGỌC MAI [164091] và
+  TRẤN PHẠM KIM NGÂN [170933] có thêm ký tự "x" ở đầu dòng, chưa rõ
+  ý nghĩa nên giữ nguyên tuyến hai rider này, chờ huynh giải thích.
+- Kiểm thử node 16 ca (6 ca mới + 10 ca hồi quy/phân biệt) đều đúng.
+- Bản Map-26 soạn lại theo format mới lưu tại
+  ~/workspace/your_files/Map-26-soan-lai.txt.
 
 ## Giao diện (22/11/2026, chỉ bản web)
 - Toàn bộ chữ nội dung từng căn đều (`text-align: justify` trên body), nay
