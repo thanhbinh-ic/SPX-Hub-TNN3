@@ -888,3 +888,17 @@ framework để Other / Static, không cần lệnh build, file chạy là `inde
   Phường + / Quyết Thắng" nhưng bản cũ báo chưa xác định được, vì dấu "+"
   làm vỡ mẫu "Phường Quyết Thắng". Sau bản sửa, văn bản OCR đó cho ra hàng
   lạc tuyến → LÊ THANH TUẤN (HUB Thái Nguyên 7).
+
+## Cập nhật Map-27.txt (26/12/2026, chỉ bản web)
+
+- 1 luật chỉ định mới số 107: TRẦN THỊ ÁNH NGUYỆT (Đường 3/2, Ngõ 226,
+  số nhà 30, Phường Tích Lương) → NGUYỄN XUÂN THẮNG [44207]. Nhận theo tên
+  hoặc Ngõ 226 + số nhà 30.
+- Dấu "?" ở hai luật 105 (Bong → TRUNG) và 106 (Cư Cư → HÀ) của Map-26
+  đã được gỡ trong file Map-27: xác nhận người nhận đúng.
+- Phần còn lại của file là sắp xếp lại nhóm địa chỉ chỉ định Tích Lương,
+  không đổi người nhận. Ký tự "x" đầu dòng tuyến HÀ NGỌC MAI và
+  TRẤN PHẠM KIM NGÂN vẫn còn, chưa rõ nghĩa, giữ nguyên tuyến.
+- Kiểm thử node 7/7 (luật mới theo tên và theo địa chỉ, hồi quy Bong,
+  Cư Cư, Phạm Ngọc Minh Ngõ 226, Lê Thị Lan Anh, Tổ 12).
+- Bản Map-27 soạn lại lưu tại ~/workspace/your_files/Map-27-soan-lai.txt.
