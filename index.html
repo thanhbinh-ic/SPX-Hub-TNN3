@@ -525,7 +525,8 @@ function customMatch(t){
     const addr=norm(parts.slice(1).join(" "));
     const addrWords=addr.split(" ").filter(function(w){return w.length>2;});
     const addrOk=!addrWords.length||addrWords.some(function(w){return t.indexOf(w)>=0;});
-    if(k && t.indexOf(k)>=0 && addrOk && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
+    const addrHit=addr && t.indexOf(addr)>=0;
+    if(((k && t.indexOf(k)>=0 && addrOk)||addrHit) && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
   }
   return null;
 }
