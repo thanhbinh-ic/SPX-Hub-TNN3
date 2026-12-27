@@ -1271,18 +1271,27 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
   for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
   function render(){
     const list=document.getElementById("customList"); list.innerHTML="";
+    const table=document.createElement("table"); table.className="rule-table";
+    table.innerHTML="<tr><th>Rule đã lưu</th><th>Rider</th></tr>";
     loadCustom().forEach(function(r,i){
-      const d=document.createElement("div"); d.className="custom-row";
+      const tr=document.createElement("tr");
+      const td1=document.createElement("td"); td1.textContent=r.key;
+      const td2=document.createElement("td"); td2.textContent=RIDERS[r.rider]?RIDERS[r.rider].name:r.rider;
+      tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
+      const er=document.createElement("tr"); er.className="rule-edit";
+      const etd=document.createElement("td"); etd.colSpan=2;
       const inp=document.createElement("input"); inp.type="text"; inp.value=r.key;
       const sel2=document.createElement("select");
       for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); }
       sel2.value=r.rider;
-      const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); };
+      const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); td1.textContent=inp.value.trim(); td2.textContent=RIDERS[sel2.value].name; };
       inp.onchange=save; sel2.onchange=save;
       const b=document.createElement("button"); b.className="ssc-button"; b.textContent="Xóa";
       b.onclick=function(){ const a=loadCustom(); a.splice(i,1); saveCustom(a); render(); };
-      d.appendChild(inp); d.appendChild(sel2); d.appendChild(b); list.appendChild(d);
+      etd.appendChild(inp); etd.appendChild(sel2); etd.appendChild(b); er.appendChild(etd); table.appendChild(er);
+      tr.onclick=function(){ er.classList.toggle("open"); };
     });
+    list.appendChild(table);
   }
   document.getElementById("customAdd").onclick=function(){
     const key=document.getElementById("customKey").value.trim();
