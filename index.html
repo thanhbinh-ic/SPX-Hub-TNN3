@@ -9,17 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-(function(){
-  var inp=document.getElementById("ruleSearch"); if(!inp) return;
-  inp.oninput=function(){
-    var q=norm(inp.value);
-    document.querySelectorAll(".rule-table tr").forEach(function(tr){
-      if(tr.querySelector("th")) return;
-      if(tr.classList.contains("rule-edit")){ tr.classList.remove("open"); return; }
-      tr.style.display=(!q||norm(tr.textContent).indexOf(q)>=0)?"":"none";
-    });
-  };
-})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
@@ -1385,6 +1374,18 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     tr.onclick=function(){ er.classList.toggle("open"); };
   });
   el.appendChild(table);
+})();
+
+(function(){
+  var inp=document.getElementById("ruleSearch"); if(!inp) return;
+  inp.oninput=function(){
+    var q=norm(inp.value);
+    document.querySelectorAll(".rule-table tr").forEach(function(tr){
+      if(tr.querySelector("th")) return;
+      if(tr.classList.contains("rule-edit")){ tr.classList.remove("open"); return; }
+      tr.style.display=(!q||norm(tr.textContent).indexOf(q)>=0)?"":"none";
+    });
+  };
 })();
 </script>
 </body>
