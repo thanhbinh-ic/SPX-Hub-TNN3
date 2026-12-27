@@ -1307,6 +1307,11 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
   var tk=document.getElementById("ghToken"); if(!tk) return;
   tk.value=localStorage.getItem("spx-gh-token")||"";
   tk.onchange=function(){ localStorage.setItem("spx-gh-token",tk.value.trim()); };
+  var baseContent=null;
+  function parseRemote(data){
+    if(Array.isArray(data)) return {rules:data,overrides:{}};
+    return {rules:Array.isArray(data.rules)?data.rules:[],overrides:data.overrides||{}};
+  }
   document.getElementById("ghPush").onclick=async function(){
     var st=document.getElementById("ghStatus");
     var token=tk.value.trim(); localStorage.setItem("spx-gh-token",token);
@@ -1315,21 +1320,27 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     try{
       var api="https://api.github.com/repos/thanhbinh-ic/SPX-Hub-TNN3/contents/custom-rules.json";
       var headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
-      var sha=null;
+      var sha=null, remoteContent=null;
       var cur=await fetch(api+"?ref=main",{headers:headers});
-      if(cur.ok){ sha=(await cur.json()).sha; }
-      var body={message:"Cap nhat luat rider tu trang day hang",content:btoa(unescape(encodeURIComponent(JSON.stringify(loadCustom(),null,2)))),branch:"main"};
+      if(cur.ok){ var cj=await cur.json(); sha=cj.sha; remoteContent=decodeURIComponent(escape(atob(cj.content.replace(/\n/g,"")))); }
+      if(baseContent!==null && remoteContent!==null && remoteContent.trim()!==baseContent.trim()){
+        st.textContent="Rule trên GitHub đã đổi kể từ lúc mở trang. Tải lại trang để nạp bản mới rồi đẩy lại, tránh đè rule mới.";
+        return;
+      }
+      var payload={rules:loadCustom(),overrides:JSON.parse(localStorage.getItem("spx-rule-overrides")||"{}")};
+      var text=JSON.stringify(payload,null,2);
+      var body={message:"Cap nhat luat rider tu trang day hang",content:btoa(unescape(encodeURIComponent(text))),branch:"main"};
       if(sha) body.sha=sha;
       var res=await fetch(api,{method:"PUT",headers:headers,body:JSON.stringify(body)});
-      st.textContent=res.ok?"Đã đẩy luật lên GitHub.":"Đẩy thất bại, kiểm tra lại khóa và quyền ghi repo.";
+      if(res.ok){ baseContent=text; st.textContent="Đã đẩy luật lên GitHub."; }
+      else st.textContent="Đẩy thất bại, kiểm tra lại khóa và quyền ghi repo.";
     }catch(e){ st.textContent="Đẩy thất bại: "+e.message; }
   };
-  // Nap luat tu GitHub khi mo trang, gop voi luat tren may nay
-  fetch("https://raw.githubusercontent.com/thanhbinh-ic/SPX-Hub-TNN3/main/custom-rules.json").then(function(r){return r.ok?r.json():[];}).then(function(remote){
-    if(!Array.isArray(remote)||!remote.length) return;
-    var local=loadCustom(); var keys={}; local.forEach(function(r){keys[norm(r.key)]=1;});
-    var merged=local.concat(remote.filter(function(r){return r&&r.key&&!keys[norm(r.key)];}));
-    saveCustom(merged);
+  fetch("https://raw.githubusercontent.com/thanhbinh-ic/SPX-Hub-TNN3/main/custom-rules.json?t="+Date.now()).then(function(r){return r.ok?r.text():"[]";}).then(function(text){
+    baseContent=text;
+    var remote=parseRemote(JSON.parse(text));
+    saveCustom(remote.rules);
+    localStorage.setItem("spx-rule-overrides",JSON.stringify(remote.overrides));
   }).catch(function(){});
 })();
 
