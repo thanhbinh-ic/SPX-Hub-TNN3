@@ -16,11 +16,16 @@
   function render(){
     const list=document.getElementById("customList"); list.innerHTML="";
     loadCustom().forEach(function(r,i){
-      const d=document.createElement("div");
-      d.textContent=r.key+" → "+(RIDERS[r.rider]?RIDERS[r.rider].name:r.rider)+" ";
-      const b=document.createElement("button"); b.textContent="Xóa";
+      const d=document.createElement("div"); d.className="custom-row";
+      const inp=document.createElement("input"); inp.type="text"; inp.value=r.key;
+      const sel2=document.createElement("select");
+      for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); }
+      sel2.value=r.rider;
+      const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); };
+      inp.onchange=save; sel2.onchange=save;
+      const b=document.createElement("button"); b.className="ssc-button"; b.textContent="Xóa";
       b.onclick=function(){ const a=loadCustom(); a.splice(i,1); saveCustom(a); render(); };
-      d.appendChild(b); list.appendChild(d);
+      d.appendChild(inp); d.appendChild(sel2); d.appendChild(b); list.appendChild(d);
     });
   }
   document.getElementById("customAdd").onclick=function(){
@@ -60,6 +65,13 @@
     var merged=local.concat(remote.filter(function(r){return r&&r.key&&!keys[norm(r.key)];}));
     saveCustom(merged);
   }).catch(function(){});
+})();
+
+(function(){
+  var m=document.getElementById("ruleModal");
+  document.getElementById("ruleBtn").onclick=function(){m.classList.add("open");};
+  document.getElementById("ruleClose").onclick=function(){m.classList.remove("open");};
+  m.onclick=function(e){if(e.target===m)m.classList.remove("open");};
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -172,7 +184,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
   .card{padding:16px}
   .topbar{padding:0 16px}
 }
-</style>
+.rule-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:flex-start;justify-content:center;padding:70px 16px 16px;box-sizing:border-box}.rule-modal.open{display:flex}.rule-modal .card{width:640px;max-width:100%;max-height:calc(100vh - 100px);overflow:auto}.ha-rule{cursor:pointer;background:none;border:none;min-width:0;height:auto;padding:0;margin:0}.custom-row{display:flex;gap:8px;align-items:center;margin:8px 0}.custom-row input{flex:1}.custom-row button{margin:0}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -244,7 +256,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <header class="topbar">
 <button class="topbar-menu-btn" id="menuBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"></path></svg></button>
 <nav class="ssc-breadcrumb"><span>Hub Thái Nguyên</span><span class="sep">/</span><span class="current">Đẩy hàng theo tuyến</span></nav>
-<div class="header-actions"><span class="ha-icon"><svg class="ha-bell" viewBox="0 0 18 21" fill="none"><path d="M14.7176 6.75402V14.0601C14.7176 14.272 14.8153 14.472 14.9824 14.6023L16.5661 15.8368C16.8241 16.038 16.6819 16.4517 16.3547 16.4517H1.11924C0.792123 16.4517 0.64991 16.038 0.9079 15.8368L2.49159 14.6023C2.6587 14.472 2.75641 14.272 2.75641 14.0601V6.75402C2.75641 3.45104 5.43401 0.773438 8.73699 0.773438C12.04 0.773438 14.7176 3.45104 14.7176 6.75402Z" stroke="#303844" stroke-width="1.54688"/><path d="M6.74414 18.0312C6.74414 19.1322 7.63667 20.0248 8.73767 20.0248C9.83866 20.0248 10.7312 19.1322 10.7312 18.0312H6.74414Z" fill="#303844"/></svg></span><span class="ha-icon"><svg class="ha-task" viewBox="0 0 16 18" fill="none" stroke="#303844" stroke-width="1.4"><rect x="1" y="2.5" width="14" height="14.5" rx="1.5"/><rect x="5.5" y="1" width="5" height="3" rx="1" fill="#fff"/><path d="M4 8h8M4 11.5h8"/></svg></span><span class="ha-lang">English<svg class="ha-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span><span class="ha-user"><span class="ha-avatar"><svg viewBox="0 0 32 32" fill="#fff"><circle cx="16" cy="11" r="5.5"/><path d="M7 27c.8-5 4.5-8 9-8s8.2 3 9 8z"/></svg></span><span class="ha-username">[Ops267343]NÔNG THANH BÌNH</span><svg class="ha-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span></div>
+<div class="header-actions"><button class="ha-icon ha-rule" id="ruleBtn" title="Sửa rule rider" aria-label="Sửa rule rider"><svg width="15" height="18" viewBox="0 0 24 28" fill="none" stroke="#303844" stroke-width="1.8"><path d="M5 2h10l6 6v18H5z"/><path d="M15 2v6h6M9 13h8M9 18h8"/></svg></button><span class="ha-icon"><svg class="ha-bell" viewBox="0 0 18 21" fill="none"><path d="M14.7176 6.75402V14.0601C14.7176 14.272 14.8153 14.472 14.9824 14.6023L16.5661 15.8368C16.8241 16.038 16.6819 16.4517 16.3547 16.4517H1.11924C0.792123 16.4517 0.64991 16.038 0.9079 15.8368L2.49159 14.6023C2.6587 14.472 2.75641 14.272 2.75641 14.0601V6.75402C2.75641 3.45104 5.43401 0.773438 8.73699 0.773438C12.04 0.773438 14.7176 3.45104 14.7176 6.75402Z" stroke="#303844" stroke-width="1.54688"/><path d="M6.74414 18.0312C6.74414 19.1322 7.63667 20.0248 8.73767 20.0248C9.83866 20.0248 10.7312 19.1322 10.7312 18.0312H6.74414Z" fill="#303844"/></svg></span><span class="ha-icon"><svg class="ha-task" viewBox="0 0 16 18" fill="none" stroke="#303844" stroke-width="1.4"><rect x="1" y="2.5" width="14" height="14.5" rx="1.5"/><rect x="5.5" y="1" width="5" height="3" rx="1" fill="#fff"/><path d="M4 8h8M4 11.5h8"/></svg></span><span class="ha-lang">English<svg class="ha-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span><span class="ha-user"><span class="ha-avatar"><svg viewBox="0 0 32 32" fill="#fff"><circle cx="16" cy="11" r="5.5"/><path d="M7 27c.8-5 4.5-8 9-8s8.2 3 9 8z"/></svg></span><span class="ha-username">[Ops267343]NÔNG THANH BÌNH</span><svg class="ha-chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span></div>
 </header>
 <main>
 <h1 class="page-title">Đẩy hàng theo tuyến</h1>
@@ -260,7 +272,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <label><input type="checkbox" id="hasReturn"> Ảnh có chữ “hoàn hàng” / “trả tiền” / “trả hàng” (tự nhận diện từ văn bản, có thể chỉnh tay nếu OCR đọc sai)</label>
 </div>
 
-<div class="card" id="sec-custom">
+<div class="rule-modal" id="ruleModal"><div class="card" id="sec-custom">
 <h2>Lưu rider theo shop / địa chỉ</h2>
 <p class="small">Thêm từ khóa shop hoặc địa chỉ trong ảnh và chọn rider. Lần sau ảnh chứa từ khóa này sẽ đẩy thẳng cho rider đã lưu, ưu tiên cao nhất. Luật lưu trên trình duyệt đang dùng.</p>
 <input type="text" id="customKey" placeholder="Ví dụ: Lumincus, hoặc ngõ 775 đường 3/2" style="width:100%">
@@ -271,7 +283,8 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <button class="ssc-button" id="ghPush">Đẩy lên GitHub</button>
 <p class="small" id="ghStatus"></p>
 <div id="customList"></div>
-</div>
+<button class="ssc-button" id="ruleClose">Đóng</button>
+</div></div>
 
 <div class="card" id="sec-addr">
 <h2>2. Địa chỉ / văn bản đọc được</h2>
