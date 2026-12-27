@@ -8,7 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+(function(){
+  const sel=document.getElementById("customRider");
+  if(!sel) return;
+  for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
+  function render(){
+    const list=document.getElementById("customList"); list.innerHTML="";
+    loadCustom().forEach(function(r,i){
+      const d=document.createElement("div");
+      d.textContent=r.key+" → "+(RIDERS[r.rider]?RIDERS[r.rider].name:r.rider)+" ";
+      const b=document.createElement("button"); b.textContent="Xóa";
+      b.onclick=function(){ const a=loadCustom(); a.splice(i,1); saveCustom(a); render(); };
+      d.appendChild(b); list.appendChild(d);
+    });
+  }
+  document.getElementById("customAdd").onclick=function(){
+    const key=document.getElementById("customKey").value.trim();
+    if(!key) return;
+    const a=loadCustom(); a.unshift({key:key,rider:sel.value}); saveCustom(a); render();
+    document.getElementById("customKey").value="";
+  };
+  render();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 /* Giao dien nhai theo console SPX (spx.shopee.vn) — bo SSC UI:
@@ -205,6 +228,15 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <div id="preview"></div>
 <p id="ocrStatus" class="small"></p>
 <label><input type="checkbox" id="hasReturn"> Ảnh có chữ “hoàn hàng” / “trả tiền” / “trả hàng” (tự nhận diện từ văn bản, có thể chỉnh tay nếu OCR đọc sai)</label>
+</div>
+
+<div class="card" id="sec-custom">
+<h2>Lưu rider theo shop / địa chỉ</h2>
+<p class="small">Thêm từ khóa shop hoặc địa chỉ trong ảnh và chọn rider. Lần sau ảnh chứa từ khóa này sẽ đẩy thẳng cho rider đã lưu, ưu tiên cao nhất. Luật lưu trên trình duyệt đang dùng.</p>
+<input type="text" id="customKey" placeholder="Ví dụ: Lumincus, hoặc ngõ 775 đường 3/2" style="width:100%">
+<select id="customRider"></select>
+<button class="ssc-button ssc-btn-type-primary" id="customAdd">Lưu rider</button>
+<div id="customList"></div>
 </div>
 
 <div class="card" id="sec-addr">
@@ -500,7 +532,19 @@ function hit(r,conf,reason){return {rider:r,conf,reason};}
 // Shop co cover rieng (vd sn 153 to 12) thi khi chu tuyen nghi se theo cover do thay vi chuoi
 // cover chung. "Ba Hanh" xuat hien o ca Trang Thu (1147) va Ngo Trang (cho Te Ba Nhat)
 // nen phan biet bang so nha/cho, khong dung ten shop.
+
+const CUSTOM_KEY="spx-custom-rules";
+function loadCustom(){ try{ const r=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]"); return Array.isArray(r)?r:[]; }catch(e){ return []; } }
+function saveCustom(r){ try{ localStorage.setItem(CUSTOM_KEY,JSON.stringify(r)); }catch(e){} }
+function customMatch(t){
+  for(const r of loadCustom()){
+    const k=norm(r.key);
+    if(k && t.indexOf(k)>=0 && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
+  }
+  return null;
+}
 function shopMatch(t,p,areasEff){
+  const cm=customMatch(t); if(cm) return cm;
   const A=areasEff||p.areaList;
   // Map-3.txt (07/11/2026): cac dia chi chi dinh moi. Binh Minh 68 dat truoc
   // luat Voi lu (To 2 Phu Xa) vi cung dia chi To 2 Phu Xa nhung ve TRUNG.
