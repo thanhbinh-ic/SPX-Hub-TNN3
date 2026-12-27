@@ -210,7 +210,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <div class="rule-modal" id="ruleModal"><div class="card" id="sec-custom">
 <h2>Lưu rider theo shop / địa chỉ</h2>
 <p class="small">Thêm từ khóa shop hoặc địa chỉ trong ảnh và chọn rider. Lần sau ảnh chứa từ khóa này sẽ đẩy thẳng cho rider đã lưu, ưu tiên cao nhất. Luật lưu trên trình duyệt đang dùng.</p>
-<input type="text" id="customKey" placeholder="Ví dụ: Lumincus, hoặc ngõ 775 đường 3/2" style="width:100%">
+<input type="text" id="customKey" placeholder="Ví dụ: Lumincus: Tích Lương, Thái Nguyên" style="width:100%">
 <select id="customRider"></select>
 <button class="ssc-button ssc-btn-type-primary" id="customAdd">Lưu rider</button>
 <p class="small">Đẩy luật lên GitHub để mọi máy dùng chung: dán khóa GitHub vào ô dưới (khóa chỉ lưu trên trình duyệt này), bấm Đẩy lên GitHub.</p>
@@ -520,8 +520,12 @@ function loadCustom(){ try{ const r=JSON.parse(localStorage.getItem(CUSTOM_KEY)|
 function saveCustom(r){ try{ localStorage.setItem(CUSTOM_KEY,JSON.stringify(r)); }catch(e){} }
 function customMatch(t){
   for(const r of loadCustom()){
-    const k=norm(r.key);
-    if(k && t.indexOf(k)>=0 && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
+    const parts=String(r.key).split(":");
+    const k=norm(parts[0]);
+    const addr=norm(parts.slice(1).join(" "));
+    const addrWords=addr.split(" ").filter(function(w){return w.length>2;});
+    const addrOk=!addrWords.length||addrWords.some(function(w){return t.indexOf(w)>=0;});
+    if(k && t.indexOf(k)>=0 && addrOk && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
   }
   return null;
 }
