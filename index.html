@@ -1359,14 +1359,13 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     for(var k in RIDERS){ var o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
     sel.value=cur;
     var addr=document.createElement("input"); addr.type="text"; addr.value=r[1]; addr.placeholder="Địa chỉ / từ khóa rule";
-    var saveAddr=document.createElement("button"); saveAddr.className="ssc-button ssc-btn-type-primary"; saveAddr.textContent="Lưu địa chỉ";
-    saveAddr.onclick=function(){
+    addr.onchange=function(){
       var key=addr.value.trim(); if(!key) return;
       var a=loadCustom(); a.unshift({key:key,rider:sel.value}); saveCustom(a);
       var all=loadOv(); all[r[1]]={deleted:true}; saveOv(all);
       td1.textContent=key; td2.textContent=RIDERS[sel.value].name;
     };
-    etd.appendChild(addr); etd.appendChild(saveAddr);
+    etd.appendChild(addr);
     sel.onchange=function(){ var all=loadOv(); all[r[1]]={rider:sel.value}; saveOv(all); td2.textContent=RIDERS[sel.value].name; td1.style.textDecoration=""; };
     var b=document.createElement("button"); b.className="ssc-button"; b.textContent=(ov&&ov.deleted)?"Khôi phục":"Xóa";
     b.onclick=function(){ var all=loadOv(); if(all[r[1]]&&all[r[1]].deleted) delete all[r[1]]; else all[r[1]]={deleted:true}; saveOv(all); location.reload(); };
