@@ -31,6 +31,36 @@
   };
   render();
 })();
+
+(function(){
+  var tk=document.getElementById("ghToken"); if(!tk) return;
+  tk.value=localStorage.getItem("spx-gh-token")||"";
+  tk.onchange=function(){ localStorage.setItem("spx-gh-token",tk.value.trim()); };
+  document.getElementById("ghPush").onclick=async function(){
+    var st=document.getElementById("ghStatus");
+    var token=tk.value.trim(); localStorage.setItem("spx-gh-token",token);
+    if(!token){ st.textContent="Chưa nhập khóa GitHub."; return; }
+    st.textContent="Đang đẩy lên GitHub...";
+    try{
+      var api="https://api.github.com/repos/thanhbinh-ic/SPX-Hub-TNN3/contents/custom-rules.json";
+      var headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+      var sha=null;
+      var cur=await fetch(api+"?ref=main",{headers:headers});
+      if(cur.ok){ sha=(await cur.json()).sha; }
+      var body={message:"Cap nhat luat rider tu trang day hang",content:btoa(unescape(encodeURIComponent(JSON.stringify(loadCustom(),null,2)))),branch:"main"};
+      if(sha) body.sha=sha;
+      var res=await fetch(api,{method:"PUT",headers:headers,body:JSON.stringify(body)});
+      st.textContent=res.ok?"Đã đẩy luật lên GitHub.":"Đẩy thất bại, kiểm tra lại khóa và quyền ghi repo.";
+    }catch(e){ st.textContent="Đẩy thất bại: "+e.message; }
+  };
+  // Nap luat tu GitHub khi mo trang, gop voi luat tren may nay
+  fetch("https://raw.githubusercontent.com/thanhbinh-ic/SPX-Hub-TNN3/main/custom-rules.json").then(function(r){return r.ok?r.json():[];}).then(function(remote){
+    if(!Array.isArray(remote)||!remote.length) return;
+    var local=loadCustom(); var keys={}; local.forEach(function(r){keys[norm(r.key)]=1;});
+    var merged=local.concat(remote.filter(function(r){return r&&r.key&&!keys[norm(r.key)];}));
+    saveCustom(merged);
+  }).catch(function(){});
+})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
@@ -236,6 +266,10 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <input type="text" id="customKey" placeholder="Ví dụ: Lumincus, hoặc ngõ 775 đường 3/2" style="width:100%">
 <select id="customRider"></select>
 <button class="ssc-button ssc-btn-type-primary" id="customAdd">Lưu rider</button>
+<p class="small">Đẩy luật lên GitHub để mọi máy dùng chung: dán khóa GitHub vào ô dưới (khóa chỉ lưu trên trình duyệt này), bấm Đẩy lên GitHub.</p>
+<input type="password" id="ghToken" placeholder="Khóa GitHub (github_pat_...)" style="width:100%">
+<button class="ssc-button" id="ghPush">Đẩy lên GitHub</button>
+<p class="small" id="ghStatus"></p>
 <div id="customList"></div>
 </div>
 
