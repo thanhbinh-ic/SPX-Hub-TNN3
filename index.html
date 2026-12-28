@@ -120,7 +120,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
   .card{padding:16px}
   .topbar{padding:0 16px}
 }
-.rule-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:flex-start;justify-content:center;padding:70px 16px 16px;box-sizing:border-box}.rule-modal.open{display:flex}.rule-modal .card{width:900px;max-width:100%;max-height:calc(100vh - 100px);overflow:auto}.ha-rule{cursor:pointer;background:none;border:none;min-width:0;height:auto;padding:0;margin:0}.custom-row{display:flex;gap:8px;align-items:center;margin:8px 0}.custom-row input{flex:1}.custom-row button{margin:0}#sec-custom input[type=text],#sec-custom input[type=password],#sec-custom select{width:100%;box-sizing:border-box;height:32px;padding:0 12px;font-size:14px;font-family:inherit;color:#303844;border:1px solid #d8d8d8;border-radius:2px;background:#fff;margin:6px 0}.custom-row input{flex:1}.custom-row select{width:auto}#ghPush{background:#1f883d;border-color:#1f883d;color:#fff;display:inline-flex;align-items:center;gap:8px}#ghPush:hover{background:#1a7f37}#map{position:relative;z-index:0}.leaflet-pane,.leaflet-top,.leaflet-bottom{z-index:1!important}.rule-table{width:100%;border-collapse:collapse}.rule-table th,.rule-table td{border-bottom:1px solid #ecf0f4;padding:8px;text-align:left;vertical-align:top}.rule-table tr{cursor:pointer}.rule-table tr:hover{background:rgba(0,0,0,.04)}.rule-edit{display:none;background:#f5f6f9}.rule-edit.open{display:table-row}#sec-custom input#ruleSearch{margin-bottom:10px}#sec-custom select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23303844'%3E%3Cpath d='M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:36px}</style>
+.rule-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:flex-start;justify-content:center;padding:70px 16px 16px;box-sizing:border-box}.rule-modal.open{display:flex}.rule-modal .card{width:900px;max-width:100%;max-height:calc(100vh - 100px);overflow:auto}.ha-rule{cursor:pointer;background:none;border:none;min-width:0;height:auto;padding:0;margin:0}.custom-row{display:flex;gap:8px;align-items:center;margin:8px 0}.custom-row input{flex:1}.custom-row button{margin:0}#sec-custom input[type=text],#sec-custom input[type=password],#sec-custom select{width:100%;box-sizing:border-box;height:32px;padding:0 12px;font-size:14px;font-family:inherit;color:#303844;border:1px solid #d8d8d8;border-radius:2px;background:#fff;margin:6px 0}.custom-row input{flex:1}.custom-row select{width:auto}#ghPush{background:#1f883d;border-color:#1f883d;color:#fff;display:inline-flex;align-items:center;gap:8px}#ghPush:hover{background:#1a7f37}.gh-row{display:flex;align-items:center;gap:12px;margin:6px 0}#ghStatus{margin:0}.gh-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:ghspin .7s linear infinite;display:none}#ghPush.loading .gh-spin{display:inline-block}@keyframes ghspin{to{transform:rotate(360deg)}}#map{position:relative;z-index:0}.leaflet-pane,.leaflet-top,.leaflet-bottom{z-index:1!important}.rule-table{width:100%;border-collapse:collapse}.rule-table th,.rule-table td{border-bottom:1px solid #ecf0f4;padding:8px;text-align:left;vertical-align:top}.rule-table tr{cursor:pointer}.rule-table tr:hover{background:rgba(0,0,0,.04)}.rule-edit{display:none;background:#f5f6f9}.rule-edit.open{display:table-row}#sec-custom input#ruleSearch{margin-bottom:10px}#sec-custom select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23303844'%3E%3Cpath d='M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:36px}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -216,8 +216,7 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <button class="ssc-button ssc-btn-type-primary" id="customAdd">Lưu rider</button>
 <p class="small">Đẩy luật lên GitHub để mọi máy dùng chung: dán khóa GitHub vào ô dưới (khóa chỉ lưu trên trình duyệt này), bấm Đẩy lên GitHub.</p>
 <input type="password" id="ghToken" placeholder="Khóa GitHub (github_pat_...)" style="width:100%">
-<button class="ssc-button" id="ghPush"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Đẩy lên GitHub</button>
-<p class="small" id="ghStatus"></p>
+<div class="gh-row"><button class="ssc-button" id="ghPush"><span class="gh-spin"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Đẩy lên GitHub</button><p class="small" id="ghStatus"></p></div>
 <input type="text" id="ruleSearch" placeholder="Tìm rule theo shop, địa chỉ, rider..."><div id="customList"></div>
 <h3>Rule hiện tại trong hệ thống</h3><div id="builtinList"></div><button class="ssc-button" id="ruleClose">Đóng</button>
 </div></div>
@@ -1319,7 +1318,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     var st=document.getElementById("ghStatus");
     var token=tk.value.trim(); localStorage.setItem("spx-gh-token",token);
     if(!token){ st.textContent="Chưa nhập khóa GitHub."; return; }
-    st.textContent="Đang đẩy lên GitHub...";
+    var btn=document.getElementById("ghPush"); btn.classList.add("loading"); btn.disabled=true; st.textContent="Đang đồng bộ...";
     try{
       var api="https://api.github.com/repos/thanhbinh-ic/SPX-Hub-TNN3/contents/custom-rules.json";
       var headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
@@ -1335,9 +1334,9 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
       var body={message:"Cap nhat luat rider tu trang day hang",content:btoa(unescape(encodeURIComponent(text))),branch:"main"};
       if(sha) body.sha=sha;
       var res=await fetch(api,{method:"PUT",headers:headers,body:JSON.stringify(body)});
-      if(res.ok){ baseContent=text; st.textContent="Đã đẩy luật lên GitHub."; }
+      if(res.ok){ baseContent=text; st.textContent="Đã đẩy luật lên GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+" "+new Date().toLocaleDateString("vi-VN")+"."; }
       else st.textContent="Đẩy thất bại, kiểm tra lại khóa và quyền ghi repo.";
-    }catch(e){ st.textContent="Đẩy thất bại: "+e.message; }
+    }catch(e){ st.textContent="Đẩy thất bại: "+e.message; }finally{ var b=document.getElementById("ghPush"); b.classList.remove("loading"); b.disabled=false; }
   };
   fetch("https://api.github.com/repos/thanhbinh-ic/SPX-Hub-TNN3/contents/custom-rules.json?ref=main&t="+Date.now(),{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j||!j.content) return;
@@ -1350,7 +1349,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     var ov=JSON.parse(localStorage.getItem("spx-rule-overrides")||"{}");
     Object.keys(remote.overrides).forEach(function(k){ if(!(k in ov)) ov[k]=remote.overrides[k]; });
     localStorage.setItem("spx-rule-overrides",JSON.stringify(ov));
-    if(window.__renderCustom) window.__renderCustom();
+    if(window.__renderCustom) window.__renderCustom(); var gst=document.getElementById("ghStatus"); if(gst) gst.textContent="Đã đồng bộ luật từ GitHub lúc "+new Date().toLocaleTimeString("vi-VN")+" "+new Date().toLocaleDateString("vi-VN")+".";
   }).catch(function(){});
 })();
 
