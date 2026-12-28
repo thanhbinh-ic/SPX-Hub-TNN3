@@ -1302,6 +1302,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     const a=loadCustom(); a.unshift({key:key,rider:sel.value}); saveCustom(a); render();
     document.getElementById("customKey").value="";
   };
+  window.__renderCustom=render;
   render();
 })();
 
@@ -1338,11 +1339,18 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
       else st.textContent="Đẩy thất bại, kiểm tra lại khóa và quyền ghi repo.";
     }catch(e){ st.textContent="Đẩy thất bại: "+e.message; }
   };
-  fetch("https://raw.githubusercontent.com/thanhbinh-ic/SPX-Hub-TNN3/main/custom-rules.json?t="+Date.now()).then(function(r){return r.ok?r.text():"[]";}).then(function(text){
+  fetch("https://api.github.com/repos/thanhbinh-ic/SPX-Hub-TNN3/contents/custom-rules.json?ref=main&t="+Date.now(),{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.content) return;
+    var text=decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));
     baseContent=text;
     var remote=parseRemote(JSON.parse(text));
-    saveCustom(remote.rules);
-    localStorage.setItem("spx-rule-overrides",JSON.stringify(remote.overrides));
+    var seen={}, merged=[];
+    remote.rules.concat(loadCustom()).forEach(function(r){ if(!r||!r.key) return; var k=norm(r.key)+"|"+r.rider; if(seen[k]) return; seen[k]=1; merged.push(r); });
+    saveCustom(merged);
+    var ov=JSON.parse(localStorage.getItem("spx-rule-overrides")||"{}");
+    Object.keys(remote.overrides).forEach(function(k){ if(!(k in ov)) ov[k]=remote.overrides[k]; });
+    localStorage.setItem("spx-rule-overrides",JSON.stringify(ov));
+    if(window.__renderCustom) window.__renderCustom();
   }).catch(function(){});
 })();
 
