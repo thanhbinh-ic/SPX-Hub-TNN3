@@ -603,7 +603,7 @@ function shopMatch(t,p,areasEff){
   if(/phuong xin/.test(t)||(p.house===441&&A.indexOf("tan lap")>=0)) return hit(RIDERS.HIEN_PHAM,96,"Địa chỉ Phương Xìn (Số nhà 441, phường Tân Lập) được chỉ định cho PHẠM THỊ HIÊN.");
   if(/le bien/.test(t)||(p.house===54&&p.admin==="tich luong"&&!p.road32&&p.ngo===null)) return hit(RIDERS.NHUNG,96,"Địa chỉ Le Biên (Số Nhà 54, Phường Tích Lương) được chỉ định cho ĐỖ THỊ NHUNG.");
   if(/ma thi thanh/.test(t)||(p.house===2&&p.to===9&&/ngach\s*35/.test(t))) return hit(RIDERS.DUC,96,"Địa chỉ Mã Thị Thành (Nhà Số 2, Ngách 35, Tổ 9) được chỉ định cho NGUYỄN MẠNH ĐỨC.");
-  if(/quynh trang|pham thi phuong thao/.test(t)||(p.house===1029&&p.road32)) return hit(RIDERS.TRUNG,96,"Địa chỉ Quỳnh Trang Bayonline / Phạm Thị Phương Thảo (Sn 1029A đường 3/2) được chỉ định cho ĐẶNG TIẾN TRUNG — riêng địa chỉ này, còn số lẻ ≤ 1149 đường 3/2 nói chung vẫn về NGUYỄN THỊ THU.");
+  if(/quynh trang bayonline|pham thi phuong thao/.test(t)||(p.house===1029&&p.road32)) return hit(RIDERS.TRUNG,96,"Địa chỉ Quỳnh Trang Bayonline / Phạm Thị Phương Thảo (Sn 1029A đường 3/2) được chỉ định cho ĐẶNG TIẾN TRUNG — riêng địa chỉ này, còn số lẻ ≤ 1149 đường 3/2 nói chung vẫn về NGUYỄN THỊ THU.");
   if(/dinh yen/.test(t)||/642[\s,]+duong 3\/2/.test(t)) return hit(RIDERS.HA,96,"Địa chỉ Đỉnh Yến (642 Đường 3/2, Tổ 8) được chỉ định cho LÊ THANH HÀ.");
   // Map-23.txt (14/12/2026): Trung Le (Thcs Tich Luong, So Nha 882B,
   // Duong 3/2, To 9) la shop cua LE TUAN ANH — TRUNG DIA CHI 882B To 9
