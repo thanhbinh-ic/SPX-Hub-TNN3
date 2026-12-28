@@ -1,6 +1,9 @@
-[
-  {
-    "key": "Lumincus: Tích Lương, Tp Thái Nguyên",
-    "rider": "TRUNG"
-  }
-]
+{
+  "rules": [
+    {
+      "key": "Lumincus: Tích Lương, Tp Thái Nguyên",
+      "rider": "TRUNG"
+    }
+  ],
+  "overrides": {}
+}
