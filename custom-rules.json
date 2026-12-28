@@ -1,6 +1,10 @@
 {
   "rules": [
     {
+      "key": "Quỳnh Trang: Đường Phú Xá, Tổ 7, Công Ty tnhh kim thành, Phường Tích Lương",
+      "rider": "NHUNG"
+    },
+    {
       "key": "Lumincus: Tích Lương, Tp Thái Nguyên",
       "rider": "TRUNG"
     }
