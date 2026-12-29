@@ -541,8 +541,8 @@ function customMatch(t){
   return null;
 }
 function shopMatch(t,p,areasEff){
-  if(/phung thi hai yen/.test(t)||(p.house===266&&p.to===38)) return hit(CROSS_RIDERS.TRUNG_TNN8,99,"Đơn lạc tuyến: Phùng Thị Hải Yến, 266 tổ 38 Phường Tích Lương đẩy cho VŨ QUANG TRUNG [145808] (15-TNN Thai Nguyen 8 Hub).");
-  if(/nguyen thi thu hong/.test(t)||(p.house===190&&p.to===36)) return hit(CROSS_RIDERS.MAI_TNN8,99,"Đơn lạc tuyến: Nguyễn Thị Thu Hồng, Số Nhà 190 Tổ 36 Phường Tích Lương đẩy cho TRƯƠNG THỊ THANH MAI [145807] (15-TNN Thai Nguyen 8 Hub).");
+  if(/phung thi hai yen/.test(t)||((p.house===266&&p.to===38)||/266[^0-9]*to\s*38/.test(t))) return hit(CROSS_RIDERS.TRUNG_TNN8,99,"Đơn lạc tuyến: Phùng Thị Hải Yến, 266 tổ 38 Phường Tích Lương đẩy cho VŨ QUANG TRUNG [145808] (15-TNN Thai Nguyen 8 Hub).");
+  if(/nguyen thi thu hong/.test(t)||((p.house===190&&p.to===36)||/190[^0-9]*to\s*36/.test(t))) return hit(CROSS_RIDERS.MAI_TNN8,99,"Đơn lạc tuyến: Nguyễn Thị Thu Hồng, Số Nhà 190 Tổ 36 Phường Tích Lương đẩy cho TRƯƠNG THỊ THANH MAI [145807] (15-TNN Thai Nguyen 8 Hub).");
   const cm=customMatch(t); if(cm) return cm;
   const A=areasEff||p.areaList;
   // Map-3.txt (07/11/2026): cac dia chi chi dinh moi. Binh Minh 68 dat truoc
