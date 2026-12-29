@@ -1,6 +1,10 @@
 {
   "rules": [
     {
+      "key": "Nguyệt H: Vietinbank Chỉ Nhánh Lưu Xá, 656/1, Đường Cách Mạng Tháng Tám, Phường Tích Lương",
+      "rider": "CROSS_92969"
+    },
+    {
       "key": "Đỗ Huệ: Số Nhà 220B - Tổ 5",
       "rider": "CHUNG"
     },
@@ -25,5 +29,13 @@
       "rider": "TUAN"
     }
   ],
-  "overrides": {}
+  "overrides": {},
+  "cross": {
+    "CROSS_92969": {
+      "id": "92969",
+      "name": "DƯƠNG NGỌC ÁNH",
+      "ward": "15-TNN Thai Nguyen 8 Hub",
+      "route": "Đơn lạc tuyến hub khác"
+    }
+  }
 }
