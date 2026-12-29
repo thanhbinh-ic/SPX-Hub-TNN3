@@ -1280,12 +1280,12 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
 (function(){
   const sel=document.getElementById("customRider");
   if(!sel) return;
-  for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); } for(const k in CROSS_RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=CROSS_RIDERS[k].name+" ["+CROSS_RIDERS[k].id+"] ("+CROSS_RIDERS[k].ward+")"; sel.appendChild(o); }
+  for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
   function render(){
     const list=document.getElementById("customList"); list.innerHTML="";
     const table=document.createElement("table"); table.className="rule-table";
     table.innerHTML="<tr><th>Rule đã lưu</th><th>Rider</th></tr>";
-    loadCustom().forEach(function(r,i){
+    loadCustom().forEach(function(r,i){ if(!RIDERS[r.rider]) return;
       const tr=document.createElement("tr");
       const td1=document.createElement("td"); td1.textContent=r.key;
       const td2=document.createElement("td"); td2.textContent=allRider(r.rider)?allRider(r.rider).name:r.rider;
@@ -1294,7 +1294,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
       const etd=document.createElement("td"); etd.colSpan=2;
       const inp=document.createElement("input"); inp.type="text"; inp.value=r.key;
       const sel2=document.createElement("select");
-      for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); } for(const k in CROSS_RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=CROSS_RIDERS[k].name+" ["+CROSS_RIDERS[k].id+"] ("+CROSS_RIDERS[k].ward+")"; sel2.appendChild(o); }
+      for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); }
       sel2.value=r.rider;
       const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); td1.textContent=inp.value.trim(); td2.textContent=allRider(sel2.value).name; };
       inp.onchange=save; sel2.onchange=save;
@@ -1304,6 +1304,11 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
       tr.onclick=function(){ er.classList.toggle("open"); };
     });
     list.appendChild(table);
+    var cross=loadCustom().filter(function(r){return !RIDERS[r.rider];});
+    if(cross.length){ var h=document.createElement("h3"); h.textContent="Rule lạc tuyến hub khác"; list.appendChild(h);
+      var ct=document.createElement("table"); ct.className="rule-table"; ct.innerHTML="<tr><th>Rule lạc tuyến</th><th>Rider</th></tr>";
+      cross.forEach(function(r){ var tr=document.createElement("tr"); var a=document.createElement("td"); a.textContent=r.key; var b=document.createElement("td"); b.textContent=allRider(r.rider)?allRider(r.rider).name+" ["+allRider(r.rider).id+"] ("+allRider(r.rider).ward+")":r.rider; tr.appendChild(a); tr.appendChild(b); ct.appendChild(tr); });
+      list.appendChild(ct); }
   }
   document.getElementById("customAdd").onclick=function(){
     const key=document.getElementById("customKey").value.trim();
@@ -1321,7 +1326,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     CROSS_RIDERS[key]={id:id,name:name.toUpperCase(),ward:hub||"Hub khác",route:"Đơn lạc tuyến hub khác"};
     var saved={}; try{saved=JSON.parse(localStorage.getItem("spx-cross-riders")||"{}");}catch(e){}
     saved[key]=CROSS_RIDERS[key]; localStorage.setItem("spx-cross-riders",JSON.stringify(saved));
-    var o=document.createElement("option"); o.value=key; o.textContent=CROSS_RIDERS[key].name+" ["+id+"] ("+CROSS_RIDERS[key].ward+")"; sel.appendChild(o); sel.value=key; var a=loadCustom(); a.unshift({key:order,rider:key}); saveCustom(a); render();
+    var a=loadCustom(); a.unshift({key:order,rider:key}); saveCustom(a); render();
     document.getElementById("crossName").value=""; document.getElementById("crossId").value=""; document.getElementById("crossHub").value="";
   };
   window.__renderCustom=render;
@@ -1402,7 +1407,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     var er=document.createElement("tr"); er.className="rule-edit";
     var etd=document.createElement("td"); etd.colSpan=2;
     var sel=document.createElement("select");
-    for(var k in RIDERS){ var o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); } for(var k in CROSS_RIDERS){ var o=document.createElement("option"); o.value=k; o.textContent=CROSS_RIDERS[k].name+" ["+CROSS_RIDERS[k].id+"] ("+CROSS_RIDERS[k].ward+")"; sel.appendChild(o); }
+    for(var k in RIDERS){ var o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
     sel.value=cur;
     var addr=document.createElement("input"); addr.type="text"; addr.value=r[1]; addr.placeholder="Địa chỉ / từ khóa rule";
     addr.onchange=function(){
