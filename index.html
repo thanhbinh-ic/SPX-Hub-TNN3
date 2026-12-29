@@ -1310,7 +1310,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     const a=loadCustom(); a.unshift({key:key,rider:sel.value}); saveCustom(a); render();
     document.getElementById("customKey").value="";
   };
-  document.getElementById("crossToggle").onchange=function(){document.getElementById("crossForm").style.display=this.checked?"":"none"; ["customKey","customRider","customAdd"].forEach(function(id){document.getElementById(id).disabled=this.checked;});};
+  document.getElementById("crossToggle").onchange=function(){document.getElementById("crossForm").style.display=this.checked?"":"none"; var c=this.checked; ["customKey","customRider","customAdd"].forEach(function(id){document.getElementById(id).disabled=c;});};
   document.getElementById("crossAdd").onclick=function(){
     var name=document.getElementById("crossName").value.trim(), id=document.getElementById("crossId").value.trim(), hub=document.getElementById("crossHub").value.trim();
     if(!name||!id) return;
