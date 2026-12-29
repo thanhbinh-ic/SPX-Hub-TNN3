@@ -215,9 +215,9 @@ hr{border:0;border-top:1px solid #ecf0f4;margin:16px 0}
 <select id="customRider"></select>
 <button class="ssc-button ssc-btn-type-primary" id="customAdd">Lưu rider</button>
 <label class="small"><input type="checkbox" id="crossToggle"> Thêm đơn lạc tuyến</label><div id="crossForm" style="display:none"><p class="small">Thêm rider lạc tuyến hub khác:</p>
-<input type="text" id="crossName" placeholder="Tên rider, ví dụ: TRƯƠNG THỊ THANH MAI" style="width:100%">
+<input type="text" id="crossName" placeholder="Đơn lạc tuyến, ví dụ: Phùng Thị Hải Yến: 266 tổ 38 P.tích lương Tp. thái nguyên Phường Tích Lương" style="width:100%">
 <input type="text" id="crossId" placeholder="Mã ID, ví dụ: 145807" style="width:100%">
-<input type="text" id="crossHub" placeholder="Hub, ví dụ: 15-TNN Thai Nguyen 8 Hub" style="width:100%">
+<input type="text" id="crossHub" placeholder="Rider (Hub), ví dụ: VŨ QUANG TRUNG (15-TNN Thai Nguyen 8 Hub)" style="width:100%">
 <button class="ssc-button" id="crossAdd">Thêm rider lạc tuyến</button></div>
 <p class="small">Đẩy luật lên GitHub để mọi máy dùng chung: dán khóa GitHub vào ô dưới (khóa chỉ lưu trên trình duyệt này), bấm Đẩy lên GitHub.</p>
 <input type="password" id="ghToken" placeholder="Khóa GitHub (github_pat_...)" style="width:100%">
@@ -1312,13 +1312,15 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
   };
   document.getElementById("crossToggle").onchange=function(){document.getElementById("crossForm").style.display=this.checked?"":"none"; var c=this.checked; ["customKey","customRider","customAdd"].forEach(function(id){document.getElementById(id).disabled=c;});};
   document.getElementById("crossAdd").onclick=function(){
-    var name=document.getElementById("crossName").value.trim(), id=document.getElementById("crossId").value.trim(), hub=document.getElementById("crossHub").value.trim();
-    if(!name||!id) return;
+    var order=document.getElementById("crossName").value.trim(), id=document.getElementById("crossId").value.trim(), riderHub=document.getElementById("crossHub").value.trim();
+    if(!order||!id||!riderHub) return;
+    var hm=riderHub.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    var name=hm?hm[1].trim():riderHub, hub=hm?hm[2].trim():"Hub khác";
     var key="CROSS_"+id;
     CROSS_RIDERS[key]={id:id,name:name.toUpperCase(),ward:hub||"Hub khác",route:"Đơn lạc tuyến hub khác"};
     var saved={}; try{saved=JSON.parse(localStorage.getItem("spx-cross-riders")||"{}");}catch(e){}
     saved[key]=CROSS_RIDERS[key]; localStorage.setItem("spx-cross-riders",JSON.stringify(saved));
-    var o=document.createElement("option"); o.value=key; o.textContent=CROSS_RIDERS[key].name+" ["+id+"] ("+CROSS_RIDERS[key].ward+")"; sel.appendChild(o); sel.value=key;
+    var o=document.createElement("option"); o.value=key; o.textContent=CROSS_RIDERS[key].name+" ["+id+"] ("+CROSS_RIDERS[key].ward+")"; sel.appendChild(o); sel.value=key; var a=loadCustom(); a.unshift({key:order,rider:key}); saveCustom(a); render();
     document.getElementById("crossName").value=""; document.getElementById("crossId").value=""; document.getElementById("crossHub").value="";
   };
   window.__renderCustom=render;
