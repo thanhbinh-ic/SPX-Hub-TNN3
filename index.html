@@ -440,6 +440,8 @@ const RIDERS = {
   HIEN_PHAM:{id:"52224",name:"PHẠM THỊ HIÊN",ward:"Tân Lập",route:"Từ 505 đến 301, đường 3/2"},
   TUAN_ANH:{id:"139148",name:"LÊ TUẤN ANH",ward:"Tân Lập",route:"Lấy hàng seller, NS tại Tân Lập; nhận Trùm Quế khi DƯƠNG VĂN SƠN chuyển đẩy; dự phòng Tân Lập/Tích Lương"}
 };
+const CROSS_RIDERS={MAI_TNN8:{id:"145807",name:"TRƯƠNG THỊ THANH MAI",ward:"15-TNN Thai Nguyen 8 Hub",route:"Đơn lạc tuyến hub khác"}};
+function allRider(k){return RIDERS[k]||CROSS_RIDERS[k];}
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g," ").trim();}
 function parse(raw){
   // OCR hay chen ky tu rac (® + | ...) giua cac tu, dac biet giua "Phuong" va ten
@@ -528,11 +530,12 @@ function customMatch(t){
     const addrHit=addr && t.indexOf(addr)>=0;
     let shopHit=false;
     if(k){ let idx=t.indexOf(k); while(idx>=0){ const after=t.slice(idx+k.length).trim().split(/[^a-z0-9]+/).filter(Boolean)[0]||""; const addrFirst=addrWords[0]||""; if(!after||after===addrFirst||/^(duong|ngo|ngach|to|so|sn|phuong|xa|cong|duong)$/.test(after)||/^\d+$/.test(after)){ shopHit=true; break; } idx=t.indexOf(k,idx+1); } }
-    if(((shopHit && addrOk)||addrHit) && RIDERS[r.rider]) return hit(RIDERS[r.rider],99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+RIDERS[r.rider].name+" trên trang này.");
+    if(((shopHit && addrOk)||addrHit) && allRider(r.rider)) return hit(allRider(r.rider),99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+allRider(r.rider).name+" trên trang này.");
   }
   return null;
 }
 function shopMatch(t,p,areasEff){
+  if(/nguyen thi thu hong/.test(t)||(p.house===190&&p.to===36)) return hit(CROSS_RIDERS.MAI_TNN8,99,"Đơn lạc tuyến: Nguyễn Thị Thu Hồng, Số Nhà 190 Tổ 36 Phường Tích Lương đẩy cho TRƯƠNG THỊ THANH MAI [145807] (15-TNN Thai Nguyen 8 Hub).");
   const cm=customMatch(t); if(cm) return cm;
   const A=areasEff||p.areaList;
   // Map-3.txt (07/11/2026): cac dia chi chi dinh moi. Binh Minh 68 dat truoc
@@ -1270,7 +1273,7 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
 (function(){
   const sel=document.getElementById("customRider");
   if(!sel) return;
-  for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); }
+  for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel.appendChild(o); } for(const k in CROSS_RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=CROSS_RIDERS[k].name+" ["+CROSS_RIDERS[k].id+"] ("+CROSS_RIDERS[k].ward+")"; sel.appendChild(o); }
   function render(){
     const list=document.getElementById("customList"); list.innerHTML="";
     const table=document.createElement("table"); table.className="rule-table";
@@ -1278,15 +1281,15 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
     loadCustom().forEach(function(r,i){
       const tr=document.createElement("tr");
       const td1=document.createElement("td"); td1.textContent=r.key;
-      const td2=document.createElement("td"); td2.textContent=RIDERS[r.rider]?RIDERS[r.rider].name:r.rider;
+      const td2=document.createElement("td"); td2.textContent=allRider(r.rider)?allRider(r.rider).name:r.rider;
       tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
       const er=document.createElement("tr"); er.className="rule-edit";
       const etd=document.createElement("td"); etd.colSpan=2;
       const inp=document.createElement("input"); inp.type="text"; inp.value=r.key;
       const sel2=document.createElement("select");
-      for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); }
+      for(const k in RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=RIDERS[k].name+" ["+RIDERS[k].id+"]"; sel2.appendChild(o); } for(const k in CROSS_RIDERS){ const o=document.createElement("option"); o.value=k; o.textContent=CROSS_RIDERS[k].name+" ["+CROSS_RIDERS[k].id+"] ("+CROSS_RIDERS[k].ward+")"; sel2.appendChild(o); }
       sel2.value=r.rider;
-      const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); td1.textContent=inp.value.trim(); td2.textContent=RIDERS[sel2.value].name; };
+      const save=function(){ const a=loadCustom(); a[i]={key:inp.value.trim(),rider:sel2.value}; saveCustom(a); td1.textContent=inp.value.trim(); td2.textContent=allRider(sel2.value).name; };
       inp.onchange=save; sel2.onchange=save;
       const b=document.createElement("button"); b.className="ssc-button"; b.textContent="Xóa";
       b.onclick=function(){ const a=loadCustom(); a.splice(i,1); saveCustom(a); render(); };
