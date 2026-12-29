@@ -1,6 +1,14 @@
 {
   "rules": [
     {
+      "key": "Đỗ Huệ: Số Nhà 220B - Tổ 5",
+      "rider": "CHUNG"
+    },
+    {
+      "key": "Thanh Hoai: Số Nhà 32 Ngõ 524 Ngách 108 Tích Lương",
+      "rider": "TUAN"
+    },
+    {
       "key": "Nguyễn Phương Thảo: Tiểu Đoàn Cscđ, Tổ15, trong sân bóng trường ba, Phường Tích Lương",
       "rider": "DAM"
     },
