@@ -533,7 +533,8 @@ function customMatch(t){
     const addr=norm(parts.slice(1).join(" "));
     const addrWords=addr.split(" ").filter(function(w){return w.length>2;});
     const addrOk=!addrWords.length||addrWords.some(function(w){return t.indexOf(w)>=0;});
-    const addrHit=addr && t.indexOf(addr)>=0;
+    let addrHit=addr && t.indexOf(addr)>=0;
+    if(!addrHit && addr){ const num=(addr.match(/\d+(?:\/\d+)?[a-z]?/)||[])[0]; const road=(addr.match(/(?:duong|pho)\s+([a-z0-9 ]+?)(?:,| phuong| xa| to |$)/)||[])[1]; if(num && road && t.indexOf(num)>=0 && t.indexOf(road.trim())>=0) addrHit=true; }
     let shopHit=false;
     if(k){ let idx=t.indexOf(k); while(idx>=0){ const after=t.slice(idx+k.length).trim().split(/[^a-z0-9]+/).filter(Boolean)[0]||""; const addrFirst=addrWords[0]||""; if(!after||after===addrFirst||/^(duong|ngo|ngach|to|so|sn|phuong|xa|cong|duong)$/.test(after)||/^\d+$/.test(after)){ shopHit=true; break; } idx=t.indexOf(k,idx+1); } }
     if(((shopHit && addrOk)||addrHit) && allRider(r.rider)) return hit(allRider(r.rider),99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+allRider(r.rider).name+" trên trang này.");
