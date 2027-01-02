@@ -552,9 +552,9 @@ function customMatch(t){
   return null;
 }
 function shopMatch(t,p,areasEff){
+  const cm=customMatch(t); if(cm) return cm;
   if(/phung thi hai yen/.test(t)||((p.house===266&&p.to===38)||/266[^0-9]*to\s*38/.test(t))) return hit(CROSS_RIDERS.TRUNG_TNN8,99,"Đơn lạc tuyến: Phùng Thị Hải Yến, 266 tổ 38 Phường Tích Lương đẩy cho VŨ QUANG TRUNG [145808] (15-TNN Thai Nguyen 8 Hub).");
   if(/nguyen thi thu hong/.test(t)||((p.house===190&&p.to===36)||/190[^0-9]*to\s*36/.test(t))) return hit(CROSS_RIDERS.MAI_TNN8,99,"Đơn lạc tuyến: Nguyễn Thị Thu Hồng, Số Nhà 190 Tổ 36 Phường Tích Lương đẩy cho TRƯƠNG THỊ THANH MAI [145807] (15-TNN Thai Nguyen 8 Hub).");
-  const cm=customMatch(t); if(cm) return cm;
   const A=areasEff||p.areaList;
   // Map-3.txt (07/11/2026): cac dia chi chi dinh moi. Binh Minh 68 dat truoc
   // luat Voi lu (To 2 Phu Xa) vi cung dia chi To 2 Phu Xa nhung ve TRUNG.
@@ -1324,9 +1324,9 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
         var rid=allRider(r.rider)||{id:"",name:"",ward:""};
         var idInp=document.createElement("input"); idInp.type="text"; idInp.value=rid.id; idInp.placeholder="Mã ID";
         var rhInp=document.createElement("input"); rhInp.type="text"; rhInp.value=rid.name+" ("+rid.ward+")"; rhInp.placeholder="Rider (Hub)";
-        var save=function(){ var hm=rhInp.value.trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); var nm=hm?hm[1].trim():rhInp.value.trim(), hb=hm?hm[2].trim():"Hub khác"; var key="CROSS_"+idInp.value.trim(); CROSS_RIDERS[key]={id:idInp.value.trim(),name:nm.toUpperCase(),ward:hb,route:"Đơn lạc tuyến hub khác"}; var saved={}; try{saved=JSON.parse(localStorage.getItem("spx-cross-riders")||"{}");}catch(e){} saved[key]=CROSS_RIDERS[key]; localStorage.setItem("spx-cross-riders",JSON.stringify(saved)); var arr=loadCustom(); arr[idx]={key:inp.value.trim(),rider:key}; saveCustom(arr); render(); };
+        var save=function(){ var hm=rhInp.value.trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/); var nm=hm?hm[1].trim():rhInp.value.trim(), hb=hm?hm[2].trim():"Hub khác"; var key="CROSS_"+idInp.value.trim(); CROSS_RIDERS[key]={id:idInp.value.trim(),name:nm.toUpperCase(),ward:hb,route:"Đơn lạc tuyến hub khác"}; var saved={}; try{saved=JSON.parse(localStorage.getItem("spx-cross-riders")||"{}");}catch(e){} saved[key]=CROSS_RIDERS[key]; localStorage.setItem("spx-cross-riders",JSON.stringify(saved)); var arr=loadCustom(); if(idx>=0) arr[idx]={key:inp.value.trim(),rider:key}; else arr.unshift({key:inp.value.trim(),rider:key}); saveCustom(arr); render(); };
         inp.onchange=save; idInp.onchange=save; rhInp.onchange=save;
-        var del=document.createElement("button"); del.className="ssc-button"; del.textContent="Xóa"; del.onclick=function(){ var arr=loadCustom(); arr.splice(idx,1); saveCustom(arr); render(); };
+        var del=document.createElement("button"); del.className="ssc-button"; del.textContent="Xóa"; del.onclick=function(){ var arr=loadCustom(); if(idx>=0) arr.splice(idx,1); saveCustom(arr); render(); };
         etd.appendChild(inp); etd.appendChild(idInp); etd.appendChild(rhInp); etd.appendChild(del); er.appendChild(etd); ct.appendChild(er);
         tr.onclick=function(){ er.classList.toggle("open"); }; });
       list.appendChild(ct); }
