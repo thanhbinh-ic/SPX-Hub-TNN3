@@ -527,16 +527,25 @@ const CUSTOM_KEY="spx-custom-rules";
 function loadCustom(){ try{ const r=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]"); return Array.isArray(r)?r:[]; }catch(e){ return []; } }
 function saveCustom(r){ try{ localStorage.setItem(CUSTOM_KEY,JSON.stringify(r)); }catch(e){} }
 function customMatch(t){
+  const GENERIC={phuong:1,xa:1,tp:1,thanh:1,pho:1,tinh:1,tich:1,luong:1,thai:1,nguyen:1,duong:1,to:1,so:1,nha:1,sn:1,viet:1,nam:1,cong:1,ty:1,tnhh:1};
   for(const r of loadCustom()){
     const parts=String(r.key).split(":");
     const k=norm(parts[0]);
-    const addr=norm(parts.slice(1).join(" "));
-    const addrWords=addr.split(" ").filter(function(w){return w.length>2;});
+    const addr=norm(parts.slice(1).join(" ")).replace(/[^a-z0-9/ ]+/g," ").replace(/\s+/g," ").trim();
+    const addrWords=addr.split(" ").filter(function(w){return w.length>2&&!GENERIC[w]&&!/^\d+$/.test(w);});
     const addrOk=!addrWords.length||addrWords.some(function(w){return t.indexOf(w)>=0;});
-    let addrHit=addr && t.indexOf(addr)>=0;
-    if(!addrHit && addr){ const num=(addr.match(/\d+(?:\/\d+)?[a-z]?/)||[])[0]; const road=(addr.match(/(?:duong|pho)\s+([a-z0-9 ]+?)(?:,| phuong| xa| to |$)/)||[])[1]; if(num && road && t.indexOf(num)>=0 && t.indexOf(road.trim())>=0) addrHit=true; }
+    let addrHit=false;
+    if(addr){
+      const num=(addr.match(/\d+(?:\/\d+)?[a-z]?/)||[])[0];
+      const road=(addr.match(/(?:duong|pho)\s+([a-z0-9 ]+?)(?:,| phuong| xa| to |$)/)||[])[1];
+      if(num && road && t.indexOf(num)>=0 && t.indexOf(road.trim())>=0) addrHit=true;
+      if(!addrHit){
+        const specific=addrWords.filter(function(w){return w.length>=4;});
+        if(specific.length>=2 && specific.every(function(w){return t.indexOf(w)>=0;})) addrHit=true;
+      }
+    }
     let shopHit=false;
-    if(k){ let idx=t.indexOf(k); while(idx>=0){ const after=t.slice(idx+k.length).trim().split(/[^a-z0-9]+/).filter(Boolean)[0]||""; const addrFirst=addrWords[0]||""; if(!after||after===addrFirst||/^(duong|ngo|ngach|to|so|sn|phuong|xa|cong|duong)$/.test(after)||/^\d+$/.test(after)){ shopHit=true; break; } idx=t.indexOf(k,idx+1); } }
+    if(k){ let idx=t.indexOf(k); while(idx>=0){ const after=t.slice(idx+k.length).trim().split(/[^a-z0-9]+/).filter(Boolean)[0]||""; const addrFirst=(addr.split(" ").filter(Boolean)[0]||""); if(!after||after===addrFirst||/^(duong|ngo|ngach|to|so|sn|phuong|xa|cong|duong)$/.test(after)||/^\d+$/.test(after)){ shopHit=true; break; } idx=t.indexOf(k,idx+1); } }
     if(((shopHit && addrOk)||addrHit) && allRider(r.rider)) return hit(allRider(r.rider),99,"Địa chỉ/shop \""+r.key+"\" đã lưu rider "+allRider(r.rider).name+" trên trang này.");
   }
   return null;
