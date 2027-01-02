@@ -35,6 +35,10 @@
     {
       "key": "Nguyễn mạnh điền: 465/1 TỔ 5 Phường Tích Lương, Phường Tích Lương",
       "rider": "CROSS_38250"
+    },
+    {
+      "key": "Phạm Minh Anh Sửa Chữa Xe Máy Thanh Chung, Số 596, Thống Nhất, Phường Phan Đình Phùng",
+      "rider": "CROSS_49877"
     }
   ],
   "overrides": {},
@@ -55,6 +59,12 @@
       "id": "52294",
       "name": "BÙI ANH ĐỨC",
       "ward": "15-TNN Thai Nguyen 8 Hub",
+      "route": "Đơn lạc tuyến hub khác"
+    },
+    "CROSS_49877": {
+      "id": "49877",
+      "name": "NGUYÊN DUY THỰC",
+      "ward": "15-TNN Thai Nguyen Hub",
       "route": "Đơn lạc tuyến hub khác"
     }
   }
