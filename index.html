@@ -537,8 +537,9 @@ function customMatch(t){
     let addrHit=false;
     if(addr){
       const num=(addr.match(/\d+(?:\/\d+)?[a-z]?/)||[])[0];
-      const road=(addr.match(/(?:duong|pho)\s+([a-z0-9 ]+?)(?:,| phuong| xa| to |$)/)||[])[1];
-      if(num && road && t.indexOf(num)>=0 && t.indexOf(road.trim())>=0) addrHit=true;
+      const road=(addr.match(/(?:duong|pho)\s+([a-z0-9 ]+?)(?:,| phuong| to |$)/)||[])[1];
+      const wordIn=function(w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(t);};
+      if(num && road && wordIn(num) && wordIn(road.trim())) addrHit=true;
       if(!addrHit){
         const specific=addrWords.filter(function(w){return w.length>=4;});
         if(specific.length>=2 && specific.every(function(w){return t.indexOf(w)>=0;})) addrHit=true;
