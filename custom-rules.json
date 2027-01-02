@@ -27,6 +27,14 @@
     {
       "key": "Đoàn Huy: ngõ 116 nhà 7a phòng 2 tiểu học tích lương",
       "rider": "TUAN"
+    },
+    {
+      "key": "Nguyễn Liên: Số 533, Đường Cách Mạng Tháng Tám (Thuộc Tổ 2 Phường Cam Giá Cũ), Phường Gia Sàng, Tỉnh Thái Nguyên",
+      "rider": "CROSS_52294"
+    },
+    {
+      "key": "Nguyễn mạnh điền: 465/1 TỔ 5 Phường Tích Lương, Phường Tích Lương",
+      "rider": "CROSS_38250"
     }
   ],
   "overrides": {},
@@ -34,6 +42,18 @@
     "CROSS_92969": {
       "id": "92969",
       "name": "DƯƠNG NGỌC ÁNH",
+      "ward": "15-TNN Thai Nguyen 8 Hub",
+      "route": "Đơn lạc tuyến hub khác"
+    },
+    "CROSS_38250": {
+      "id": "38250",
+      "name": "HOÀNG THỊ HỒNG HẠNH",
+      "ward": "15-TNN Thai Nguyen 8 Hub",
+      "route": "Đơn lạc tuyến hub khác"
+    },
+    "CROSS_52294": {
+      "id": "52294",
+      "name": "BÙI ANH ĐỨC",
       "ward": "15-TNN Thai Nguyen 8 Hub",
       "route": "Đơn lạc tuyến hub khác"
     }
