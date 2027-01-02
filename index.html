@@ -1315,7 +1315,8 @@ document.getElementById("sidebarCollapse").addEventListener("click",closeSb);
       tr.onclick=function(){ er.classList.toggle("open"); };
     });
     list.appendChild(table);
-    var cross=loadCustom().filter(function(r){return !RIDERS[r.rider];}).concat([{key:"Phùng Thị Hải Yến: 266 tổ 38 P.tích lương Tp. thái nguyên Phường Tích Lương",rider:"TRUNG_TNN8"},{key:"Nguyễn Thị Thu Hồng: Số Nhà 190 Tổ 36 Phường Tích Lương",rider:"MAI_TNN8"}]);
+    var cross=loadCustom().filter(function(r){return !RIDERS[r.rider];});
+    [{key:"Phùng Thị Hải Yến: 266 tổ 38 P.tích lương Tp. thái nguyên Phường Tích Lương",rider:"TRUNG_TNN8"},{key:"Nguyễn Thị Thu Hồng: Số Nhà 190 Tổ 36 Phường Tích Lương",rider:"MAI_TNN8"}].forEach(function(sys){ if(!cross.some(function(r){return norm(r.key).split(":")[0]===norm(sys.key).split(":")[0];})) cross.push(sys); });
     if(cross.length){ 
       var ct=document.createElement("table"); ct.className="rule-table"; ct.innerHTML="<tr><th>Rule lạc tuyến</th><th>Rider</th></tr>";
       cross.forEach(function(r){ var idx=loadCustom().indexOf(r); var tr=document.createElement("tr"); var a=document.createElement("td"); a.textContent=r.key; var b=document.createElement("td"); b.textContent=allRider(r.rider)?allRider(r.rider).name+" ["+allRider(r.rider).id+"] ("+allRider(r.rider).ward+")":r.rider; tr.appendChild(a); tr.appendChild(b); ct.appendChild(tr);
